@@ -1,0 +1,44 @@
+{
+  "name": "estr",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "check": "tsc --noEmit",
+    "check:wallet": "tsx src/check-wallet.ts",
+    "check:signer": "tsx src/check-signer.ts",
+    "check:mint-signer": "tsx src/check-mint-signer.ts",
+    "check:client": "tsx src/check-client.ts",
+    "preview:mint": "tsx src/preview-mint.ts",
+    "preview:supply": "tsx src/preview-supply.ts",
+    "preview:metadata": "tsx src/preview-metadata.ts",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "type": "module",
+  "dependencies": {
+    "@metaplex-foundation/mpl-token-metadata-kit": "^0.0.3",
+    "@solana-program/token": "^0.18.0",
+    "@solana/kit": "^8.6.0",
+    "@solana/kit-plugin-rpc": "^0.23.0",
+    "@solana/kit-plugin-signer": "^0.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  },
+  "overrides": {
+    "@metaplex-foundation/mpl-token-metadata-kit": {
+      "@solana/kit": "$@solana/kit",
+      "@solana/program-client-core": "^8.6.0"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+node_modules/
+.env
+.env.*
+!.env.example
+
+# Wallet secrets
+*.json
+!metadata/estr.json
+!package.json
+!package-lock.json
+
+# Build output
+dist/
+
+# Private wallet and token administration tooling
+/src/
+
+# Public deployment configuration
+!vercel.json
