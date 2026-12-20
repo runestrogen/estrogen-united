@@ -928,3 +928,19 @@ footer {
     letter-spacing: -3px;
   }
 }
+
+.home-nav nav .nav-buy {
+  padding: 12px 16px;
+  border: 1px solid rgba(190,160,255,.55);
+  border-radius: 7px;
+  color: #d4baff;
+  font-weight: 700;
+}
+
+.home-nav nav .nav-buy {
+  padding: 12px 16px;
+  border: 1px solid rgba(190,160,255,.55);
+  border-radius: 7px;
+  color: #d4baff;
+  font-weight: 700;
+}
