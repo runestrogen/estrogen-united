@@ -45,8 +45,8 @@
         </div>
       </section>
       <section class="panel buy-panel">
-        <p class="eyebrow">01 / YOUR PURCHASE</p>
-        <h2>Choose your ESTR amount</h2>
+        <p class="eyebrow">01 / MARKET QUOTE</p>
+        <h2>Review an indicative quantity</h2>
         <label for="quantity" class="metric-label">ESTR QUANTITY</label>
         <input id="quantity" type="number" min="1" max="1" step="1" value="1" disabled>
         <p id="inventory-status" class="metric-note">Checking available ESTR stock...</p>
@@ -54,14 +54,14 @@
         <div class="detail-row"><span>Network</span><strong>Solana Mainnet</strong></div>
         <div class="buy-quote">
           <span class="metric-label">SOL PAYMENT QUOTE</span>
-          <strong id="sol-quote">Not configured</strong>
+          <strong id="sol-quote">Loading market reference...</strong>
           <span class="metric-note">The quote appears only when the public market feed reports enough liquidity. Checkout is not enabled.</span>
         </div>
         <p class="eyebrow">02 / YOUR WALLET</p>
         <button id="connect-wallet" type="button">CONNECT SOLANA WALLET</button>
         <p id="wallet-status" class="metric-note">No wallet connected.</p>
         <div class="buy-summary">
-          <p class="eyebrow">03 / ORDER STATUS</p>
+          <p class="eyebrow">03 / QUOTE STATUS</p>
           <strong id="order-status">Checkout is not enabled.</strong>
           <p class="metric-note">Payments and automatic ESTR delivery are not enabled yet. No transaction will be requested.</p>
           <p class="metric-note">The current public market path is <a href="https://raydium.io/swap/?inputMint=So11111111111111111111111111111111111111112&amp;outputMint=FxtNfwjqEspDV57cret5fuSxd2evv1cvSWJ1G3RDHSH4" target="_blank" rel="noopener noreferrer">Raydium</a>. This page does not place trades.</p>

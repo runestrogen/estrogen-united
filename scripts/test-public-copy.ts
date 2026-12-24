@@ -67,6 +67,8 @@ async function main(): Promise<void> {
   assert(home.includes("og:image") && home.includes("twitter:card"), "homepage has social preview metadata");
   assert(pages.every((page) => page.includes("og:image") && page.includes("/favicon.svg") && page.includes("fonts.googleapis.com")), "public pages have social preview, favicon, and font preconnect");
   assert(buy.includes('id="order-status">Checkout is not enabled.'), "buy page initial order status says checkout is not enabled");
+  assert(buy.includes("01 / MARKET QUOTE") && !buy.includes("YOUR PURCHASE"), "buy page describes a quote instead of a purchase");
+  assert(terminal.includes("PUBLIC TOKEN RECORD") && !terminal.includes("ASSET MANAGEMENT"), "terminal heading area describes a public token record");
   assert(!about.includes("guaranteed transgender") && !litepaper.includes("guaranteed transgender"), "public copy does not guarantee transgender representation");
   assert(!tsconfig.includes('"types"'), "tsconfig does not require a types library that Vercel function compile cannot see");
   assert(buy.includes("/organizations.html"), "buy page links to organizations");
