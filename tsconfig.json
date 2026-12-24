@@ -3,7 +3,6 @@
     "module": "nodenext",
     "target": "esnext",
     "lib": ["esnext", "dom"],
-    "types": ["node"],
     "noEmit": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,

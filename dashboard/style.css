@@ -176,7 +176,7 @@ footer {
 
 @media (max-width: 520px) {
   .app-shell { padding: 0 17px; }
-  .topbar { height: 68px; }
+  .topbar { height: auto; min-height: 68px; }
   .network-label { display: none; }
   main { padding-top: 32px; }
   .welcome { align-items: start; flex-direction: column; gap: 18px; }

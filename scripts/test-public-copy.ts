@@ -24,6 +24,8 @@ async function main(): Promise<void> {
   const organizations = await read("../dashboard/organizations.html");
   const buy = await read("../dashboard/buy.html");
   const terminal = await read("../dashboard/terminal.html");
+  const tsconfig = await read("../tsconfig.json");
+  const pages = [home, about, litepaper, organizations, buy, terminal];
 
   assert(home.includes("You belong here."), "homepage explains participation without requiring ESTR");
   assert(home.includes("DOES NOT"), "homepage states what ESTR does not represent");
@@ -63,6 +65,10 @@ async function main(): Promise<void> {
   assert(buy.includes("enough liquidity"), "buy page explains when the quote stays unavailable");
   assert(buy.includes("og:title"), "buy page has Open Graph metadata");
   assert(home.includes("og:image") && home.includes("twitter:card"), "homepage has social preview metadata");
+  assert(pages.every((page) => page.includes("og:image") && page.includes("/favicon.svg") && page.includes("fonts.googleapis.com")), "public pages have social preview, favicon, and font preconnect");
+  assert(buy.includes('id="order-status">Checkout is not enabled.'), "buy page initial order status says checkout is not enabled");
+  assert(!about.includes("guaranteed transgender") && !litepaper.includes("guaranteed transgender"), "public copy does not guarantee transgender representation");
+  assert(!tsconfig.includes('"types"'), "tsconfig does not require a types library that Vercel function compile cannot see");
   assert(buy.includes("/organizations.html"), "buy page links to organizations");
   assert(buy.includes("/terminal.html"), "buy page links to the terminal");
   assert(terminal.includes("Live token record."), "terminal heading describes the live token record");

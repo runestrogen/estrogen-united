@@ -11,6 +11,7 @@ This note covers the public website only. It does not authorize token, wallet, o
 - `/terminal.html`
 - `/buy.html` quote page; checkout is not enabled
 - `/og.png` social preview image
+- `/favicon.svg` site icon
 
 ## Environment names
 
@@ -45,7 +46,7 @@ Those features need production Supabase configuration and unapplied migrations. 
 
 ## Checks
 
-A clean clone needs the committed `tsconfig.json`. The repository ignore rule for `*.json` previously kept that file out of git, so `npm run check` could not typecheck a fresh checkout.
+A clean clone needs the committed `tsconfig.json`. The repository ignore rule for `*.json` previously kept that file out of git, so `npm run check` could not typecheck a fresh checkout. The committed config does not set `"types": ["node"]`, because Vercel function compilation could not see `@types/node` and logged TS2688 even though the API routes still deployed.
 
 ```sh
 npm run check

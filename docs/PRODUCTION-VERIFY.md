@@ -13,6 +13,7 @@ Use these checks after a public website release. Do not print secrets.
 - `/robots.txt`
 - `/sitemap.xml`
 - `/og.png`
+- `/favicon.svg`
 
 `/admin.html` and the CMS, organization, and reviewer APIs should stay unpublished until production Supabase configuration and migrations are approved.
 
