@@ -13,6 +13,8 @@ This note covers the public website only. It does not authorize token, wallet, o
 - `/og.png` social preview image
 - `/favicon.svg` site icon
 
+`dashboard/public/Neon ESTR Estrogen United Token.png` is an unused 1.5 MB image that Vite copies into the public build. It is left in place. The social preview is `/og.png`.
+
 ## Environment names
 
 Public browser names:
