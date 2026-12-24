@@ -59,6 +59,11 @@ async function main(): Promise<void> {
     html.includes("Live token record.") && !html.includes("Good evening."),
     "terminal heading does not depend on the time of day",
   );
+  assert(
+    source.includes("Live token data is temporarily unavailable.") &&
+      source.includes('container.textContent = "Could not load transactions."'),
+    "terminal shows generic messages when live data fails",
+  );
 
   console.log(`Terminal security tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;

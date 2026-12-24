@@ -7,7 +7,7 @@ This checklist covers a website release only. It does not authorize token, walle
 - Hardened `api/rpc.ts` and its helpers
 - Public pages: home, about, litepaper, organizations, terminal, buy quote
 - Quote APIs `api/estr-price.ts` and `api/estr-inventory.ts`
-- Security headers, robots.txt, and sitemap.xml
+- Security headers, robots.txt, sitemap.xml, and `/og.png`
 - Vite `/rpc` plugin so local preview matches the allowlist
 
 ## Exclude
@@ -23,7 +23,7 @@ This checklist covers a website release only. It does not authorize token, walle
 
 - `npm run check`, `npm run build`, RPC tests, Vite ingress tests, and public copy tests pass
 - Release RPC rejects `getHealth`, `sendTransaction`, `simulateTransaction`, and batch requests
-- Production currently still serves the open forwarder until this release is live
+- Production RPC must reject write, simulation, batch, GET, and oversized requests
 - Production Vercel project has no Supabase environment variables, so CMS APIs stay undeployed
 - Shared serverless RPC rate limiting is still absent
 - After deploy, verify the live domain, live RPC allowlist, and that the deployed commit matches

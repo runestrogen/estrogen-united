@@ -15,8 +15,7 @@ function assert(condition: unknown, message: string): void {
 
 async function main(): Promise<void> {
   const buy = await readFile(new URL("../dashboard/buy.ts", import.meta.url), "utf8");
-  const content = await readFile(new URL("../dashboard/content.ts", import.meta.url), "utf8");
-  const admin = await readFile(new URL("../dashboard/admin.ts", import.meta.url), "utf8");
+  const terminal = await readFile(new URL("../dashboard/main.ts", import.meta.url), "utf8");
 
   assert(
     buy.includes('fetch("/api/estr-price"') && buy.includes("AbortSignal.timeout(10000)"),
@@ -28,23 +27,14 @@ async function main(): Promise<void> {
     "buy page times out hung inventory requests",
   );
   assert(
-    content.includes('fetch("/api/site-content"') &&
-      content.includes("AbortSignal.timeout(10000)"),
-    "homepage content loader times out hung content requests",
+    terminal.includes("AbortSignal.timeout(15000)"),
+    "terminal times out hung RPC requests",
   );
   assert(
-    admin.includes('fetch("/api/admin-content"') &&
-      admin.split("AbortSignal.timeout(10000)").length - 1 >= 2,
-    "admin page times out hung content requests",
-  );
-  assert(
-    admin.includes("Content could not be loaded.") &&
-      admin.includes("The change was not saved."),
-    "admin page handles failed content requests without throwing",
-  );
-  assert(
-    admin.includes("Sign-in status could not be restored."),
-    "admin page handles a failed session restore",
+    terminal.includes("Live token data is temporarily unavailable.") &&
+      terminal.includes("Could not load transactions.") &&
+      !terminal.includes('error instanceof Error ? error.message'),
+    "terminal does not surface raw RPC error messages",
   );
 
   console.log(`Frontend timeout tests passed=${passed} failed=${failed}`);

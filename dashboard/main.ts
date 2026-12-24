@@ -130,8 +130,7 @@ async function refreshDashboard(): Promise<void> {
   } catch (error) {
     console.error("ESTR dashboard refresh failed:", error);
     setConnection(false);
-    elements.lastUpdated.textContent =
-      error instanceof Error ? error.message : "Unknown RPC error";
+    elements.lastUpdated.textContent = "Live token data is temporarily unavailable.";
   } finally {
     dashboardRefreshInFlight = false;
   }
@@ -444,8 +443,7 @@ async function refreshTransactionHistory(): Promise<void> {
   } catch (error) {
     console.error("ESTR transaction history failed:", error);
     count.textContent = "ERROR";
-    container.textContent =
-      error instanceof Error ? error.message : "Could not load transactions.";
+    container.textContent = "Could not load transactions.";
   } finally {
     historyRefreshInFlight = false;
   }

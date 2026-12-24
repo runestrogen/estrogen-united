@@ -62,9 +62,13 @@ async function main(): Promise<void> {
   assert(buy.includes("does not place trades"), "buy page says it does not place trades");
   assert(buy.includes("enough liquidity"), "buy page explains when the quote stays unavailable");
   assert(buy.includes("og:title"), "buy page has Open Graph metadata");
+  assert(home.includes("og:image") && home.includes("twitter:card"), "homepage has social preview metadata");
   assert(buy.includes("/organizations.html"), "buy page links to organizations");
   assert(buy.includes("/terminal.html"), "buy page links to the terminal");
   assert(terminal.includes("Live token record."), "terminal heading describes the live token record");
+  assert(terminal.includes("/organizations.html") && terminal.includes("/buy.html"), "terminal links to the other public pages");
+  assert(litepaper.includes("/organizations.html") && litepaper.includes("/about.html"), "litepaper links to the other public pages");
+  assert(about.includes("/buy.html") && organizations.includes("/buy.html"), "about and organizations link to the quote page");
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;

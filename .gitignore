@@ -8,6 +8,7 @@ node_modules/
 !metadata/estr.json
 !package.json
 !package-lock.json
+!tsconfig.json
 
 # Build output
 dist/

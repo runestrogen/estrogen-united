@@ -10,6 +10,7 @@ This note covers the public website only. It does not authorize token, wallet, o
 - `/organizations.html`
 - `/terminal.html`
 - `/buy.html` quote page; checkout is not enabled
+- `/og.png` social preview image
 
 ## Environment names
 
@@ -44,15 +45,19 @@ Those features need production Supabase configuration and unapplied migrations. 
 
 ## Checks
 
+A clean clone needs the committed `tsconfig.json`. The repository ignore rule for `*.json` previously kept that file out of git, so `npm run check` could not typecheck a fresh checkout.
+
 ```sh
 npm run check
 npm run build
 npm run test:rpc
 npm run test:public-copy
-npx tsx scripts/test-vite-rpc-ingress.ts
-npx tsx scripts/test-market-handlers.ts
-npx tsx scripts/test-frontend-timeouts.ts
-npx tsx scripts/test-terminal-security.ts
+npm run test:headers
+npm run test:wallet
+npm run test:terminal
+npm run test:market
+npm run test:timeouts
+npm run test:vite-rpc
 ```
 
 See `docs/RELEASE-CHECKLIST.md` before any production website release.

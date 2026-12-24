@@ -30,6 +30,10 @@ assert(
 );
 assert(headerMap.get("X-Content-Type-Options") === "nosniff", "sets nosniff");
 assert(headerMap.get("X-Frame-Options") === "DENY", "sets frame denial");
+assert(
+  (headerMap.get("Strict-Transport-Security") ?? "").includes("max-age=63072000"),
+  "sets HSTS",
+);
 assert(csp.includes("default-src 'self'"), "CSP defaults to self");
 assert(csp.includes("frame-ancestors 'none'"), "CSP blocks framing");
 assert(csp.includes("connect-src 'self'"), "public CSP keeps connect-src on self");

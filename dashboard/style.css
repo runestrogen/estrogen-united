@@ -402,11 +402,30 @@ footer {
 
 .paper-back {
   display: inline-block;
-  margin-bottom: 55px;
+  margin-bottom: 18px;
   color: #c3a1ff;
   text-decoration: none;
   font-family: "DM Mono", monospace;
   font-size: 12px;
+}
+
+.paper-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin: 0 0 40px;
+}
+
+.paper-links a {
+  color: #c7bfd3;
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.paper-links a:hover {
+  color: #ffffff;
 }
 
 .paper-header img {
@@ -1077,4 +1096,14 @@ footer {
   object-fit: contain;
   display: block;
   flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
