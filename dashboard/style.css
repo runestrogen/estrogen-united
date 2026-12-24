@@ -14,6 +14,29 @@
 
 * { box-sizing: border-box; }
 
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -40px;
+  z-index: 20;
+  padding: 8px 12px;
+  background: #f2edf8;
+  color: #100d18;
+  font: 700 12px "DM Mono", monospace;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #d5baff;
+  outline-offset: 3px;
+}
+
 body {
   margin: 0;
   min-width: 320px;
@@ -27,11 +50,27 @@ a:hover { color: #d5baff; }
 .app-shell { max-width: 1240px; margin: 0 auto; padding: 0 38px; }
 
 .topbar {
-  height: 82px;
+  min-height: 82px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
   border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+
+.topbar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 18px;
+}
+
+.topbar a {
+  color: #c7bfd3;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
 }
 
 .brand { display: flex; align-items: center; gap: 12px; color: #fff; font-weight: 800; letter-spacing: 2px; }
@@ -665,6 +704,10 @@ footer {
   letter-spacing: -5px;
 }
 
+.home-hero h1 span.home-headline {
+  color: inherit;
+}
+
 .home-hero h1 span,
 .home-mission h2 span,
 .home-section-heading h2 span,
@@ -820,7 +863,7 @@ footer {
 
 .home-explore-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 18px;
   margin-top: 35px;
 }
@@ -937,10 +980,101 @@ footer {
   font-weight: 700;
 }
 
-.home-nav nav .nav-buy {
+/* ESTR direct-sale checkout */
+.buy-panel {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 30px;
+}
+.buy-panel h2 {
+  margin: 0 0 24px;
+  font-size: 24px;
+}
+
+.buy-panel label {
+  display: block;
+  margin: 24px 0 10px;
+}
+.buy-panel input {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #100d18;
+  color: #f2edf8;
+  font: 20px "DM Mono", monospace;
+}
+.buy-quote {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0 34px;
+  padding: 22px;
+  border: 1px solid #55406e;
+  border-radius: 12px;
+  background: #251a33;
+}
+.buy-quote strong {
+  font-size: 27px;
+}
+
+.buy-panel button {
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  border-radius: 9px;
+  background: linear-gradient(120deg, #bd91ff, #7245a9);
+  color: white;
+  font: 700 12px "DM Mono", monospace;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+.buy-panel button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.buy-summary {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.buy-summary strong {
+  display: block;
+  margin: 12px 0;
+}
+@media (max-width: 520px) {
+  .buy-panel { padding: 20px; }
+}
+
+.admin-panel { max-width: 760px; margin: 28px auto; padding: 28px; }
+.admin-panel label { display: block; margin: 18px 0 8px; }
+.admin-panel input,
+.admin-panel textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #100d18;
+  color: #f2edf8;
+  font: 15px Manrope, sans-serif;
+}
+.admin-panel button {
+  margin-top: 16px;
   padding: 12px 16px;
-  border: 1px solid rgba(190,160,255,.55);
-  border-radius: 7px;
-  color: #d4baff;
-  font-weight: 700;
+  border: 0;
+  border-radius: 9px;
+  background: linear-gradient(120deg, #bd91ff, #7245a9);
+  color: white;
+  font: 700 12px "DM Mono", monospace;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+.admin-field { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+.admin-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.brand img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
 }

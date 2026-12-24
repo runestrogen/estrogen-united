@@ -13,7 +13,9 @@ const elements = {
   estrBalance: document.querySelector("#estr-balance")!,
   metadataStatus: document.querySelector("#metadata-status")!,
   mintAuthorityStatus: document.querySelector<HTMLElement>("#mint-authority-status")!,
+  mintAuthorityConfig: document.querySelector<HTMLElement>("#mint-authority-config")!,
   freezeAuthorityStatus: document.querySelector<HTMLElement>("#freeze-authority-status")!,
+  freezeAuthorityConfig: document.querySelector<HTMLElement>("#freeze-authority-config")!,
   metadataAuthorityStatus: document.querySelector<HTMLElement>("#metadata-authority-status")!,
   metadataMutableStatus: document.querySelector<HTMLElement>("#metadata-mutable-status")!,
   rpcSlot: document.querySelector("#rpc-slot")!,
@@ -37,6 +39,7 @@ async function rpc<T>(method: string, params: unknown[] = []): Promise<T> {
       method,
       params,
     }),
+    signal: AbortSignal.timeout(15000),
   });
 
   if (!response.ok) {
@@ -49,6 +52,23 @@ async function rpc<T>(method: string, params: unknown[] = []): Promise<T> {
   if (data.result === undefined) throw new Error(`No result returned by ${method}`);
 
   return data.result;
+}
+
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (character) => {
+    switch (character) {
+      case "&":
+        return "&amp;";
+      case "<":
+        return "&lt;";
+      case ">":
+        return "&gt;";
+      case '"':
+        return "&quot;";
+      default:
+        return "&#39;";
+    }
+  });
 }
 
 function displayNumber(value: string | number, maximumDecimals = 4): string {
@@ -65,7 +85,13 @@ function setConnection(online: boolean): void {
   elements.statusDot.className = online ? "status-dot online" : "status-dot offline";
 }
 
+let dashboardRefreshInFlight = false;
+let securityRefreshInFlight = false;
+let historyRefreshInFlight = false;
+
 async function refreshDashboard(): Promise<void> {
+  if (dashboardRefreshInFlight) return;
+  dashboardRefreshInFlight = true;
   try {
     const [supply, balance, tokenBalance, metadataAccount, slot] =
       await Promise.all([
@@ -106,6 +132,8 @@ async function refreshDashboard(): Promise<void> {
     setConnection(false);
     elements.lastUpdated.textContent =
       error instanceof Error ? error.message : "Unknown RPC error";
+  } finally {
+    dashboardRefreshInFlight = false;
   }
 }
 
@@ -201,7 +229,9 @@ function setSecurityStatus(element: HTMLElement, value: string, positive: boolea
 function setSecurityUnverified() {
   for (const element of [
     elements.mintAuthorityStatus,
+    elements.mintAuthorityConfig,
     elements.freezeAuthorityStatus,
+    elements.freezeAuthorityConfig,
     elements.metadataAuthorityStatus,
     elements.metadataMutableStatus,
   ]) {
@@ -211,6 +241,8 @@ function setSecurityUnverified() {
 }
 
 async function refreshSecurity(): Promise<void> {
+  if (securityRefreshInFlight) return;
+  securityRefreshInFlight = true;
   try {
     const [mintResult, metadataResult] = await Promise.all([
       rpc<{ value: OnChainAccount | null }>(
@@ -248,18 +280,16 @@ async function refreshSecurity(): Promise<void> {
     const metadata = readMetadata(decodeAccount(metadataResult.value));
     if (metadata.mint !== MINT) throw new Error("Metadata mint address mismatch");
 
-    setSecurityStatus(
-      elements.mintAuthorityStatus,
-      mintAuthority === WALLET ? "Active · ESTR wallet" :
-        mintAuthority ? "Active · Other wallet" : "Disabled",
-      mintAuthority === WALLET,
-    );
+    const mintLabel = mintAuthority === WALLET ? "Active · ESTR wallet" :
+      mintAuthority ? "Active · Other wallet" : "Disabled";
+    const freezeLabel = freezeAuthority ? "Active · Authority exists" : "Disabled";
 
-    setSecurityStatus(
-      elements.freezeAuthorityStatus,
-      freezeAuthority ? "Active · Authority exists" : "Disabled",
-      freezeAuthority === null,
-    );
+    const mintAuthoritySafe = mintAuthority === null || mintAuthority === WALLET;
+    setSecurityStatus(elements.mintAuthorityStatus, mintLabel, mintAuthoritySafe);
+    setSecurityStatus(elements.mintAuthorityConfig, mintLabel, mintAuthoritySafe);
+
+    setSecurityStatus(elements.freezeAuthorityStatus, freezeLabel, freezeAuthority === null);
+    setSecurityStatus(elements.freezeAuthorityConfig, freezeLabel, freezeAuthority === null);
 
     setSecurityStatus(
       elements.metadataAuthorityStatus,
@@ -270,11 +300,13 @@ async function refreshSecurity(): Promise<void> {
     setSecurityStatus(
       elements.metadataMutableStatus,
       metadata.mutable ? "Enabled" : "Locked",
-      metadata.mutable,
+      !metadata.mutable,
     );
   } catch (error) {
     console.error("ESTR security verification failed:", error);
     setSecurityUnverified();
+  } finally {
+    securityRefreshInFlight = false;
   }
 }
 
@@ -288,6 +320,8 @@ async function refreshTransactionHistory(): Promise<void> {
   const container = document.querySelector<HTMLElement>("#transaction-history");
   const count = document.querySelector<HTMLElement>("#history-count");
   if (!container || !count) return;
+  if (historyRefreshInFlight) return;
+  historyRefreshInFlight = true;
 
   try {
     const signatures = await rpc<HistorySignature[]>(
@@ -380,21 +414,29 @@ async function refreshTransactionHistory(): Promise<void> {
         : `${amount > 0 ? "+" : ""}${displayNumber(amount, 4)} ESTR`;
       const shortSignature =
         item.signature.slice(0, 8) + "..." + item.signature.slice(-8);
+      const safeSignature = escapeHtml(item.signature);
+      const safeShortSignature = escapeHtml(shortSignature);
+      const safeConfirmation = escapeHtml(confirmation.toUpperCase());
+      const safeDate = escapeHtml(date);
+      const safeSlot = escapeHtml(slot);
+      const safeFee = escapeHtml(fee);
+      const safeAmount = escapeHtml(amountText);
+      const safeType = escapeHtml(type);
 
       return `
         <div class="transaction-row">
           <div class="transaction-main">
-            <span class="transaction-type transaction-${type.toLowerCase()}">${type}</span>
-            <span class="transaction-meta">${date}</span>
+            <span class="transaction-type transaction-${safeType.toLowerCase()}">${safeType}</span>
+            <span class="transaction-meta">${safeDate}</span>
           </div>
-          <div class="transaction-amount">${amountText}</div>
+          <div class="transaction-amount">${safeAmount}</div>
           <div class="transaction-details">
-            <span>Slot ${slot}</span>
-            <span>Fee ${fee}</span>
-            <span>${confirmation.toUpperCase()}</span>
+            <span>Slot ${safeSlot}</span>
+            <span>Fee ${safeFee}</span>
+            <span>${safeConfirmation}</span>
           </div>
-          <a href="https://explorer.solana.com/tx/${item.signature}"
-             target="_blank" rel="noreferrer">${shortSignature} ↗</a>
+          <a href="https://explorer.solana.com/tx/${safeSignature}"
+             target="_blank" rel="noopener noreferrer">${safeShortSignature} ↗</a>
         </div>`;
     }).join("");
 
@@ -404,6 +446,8 @@ async function refreshTransactionHistory(): Promise<void> {
     count.textContent = "ERROR";
     container.textContent =
       error instanceof Error ? error.message : "Could not load transactions.";
+  } finally {
+    historyRefreshInFlight = false;
   }
 }
 

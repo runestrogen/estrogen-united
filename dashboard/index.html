@@ -6,9 +6,15 @@
   <meta name="theme-color" content="#100d18">
   <meta name="description" content="Estrogen United — A Community Reunited. Supporting transgender communities through solidarity, visibility, and participation.">
   <title>Estrogen United | A Community Reunited</title>
+  <link rel="canonical" href="https://estrogen-united.vercel.app/">
+  <meta property="og:title" content="Estrogen United | A Community Reunited">
+  <meta property="og:description" content="A Canadian community initiative for transgender support, LGBTQ+ solidarity, and responsible participation.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://estrogen-united.vercel.app/">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="home-shell">
 
     <header class="home-nav">
@@ -16,22 +22,23 @@
         <img src="/estradiol.svg" alt="Estrogen United">
         <span>ESTROGEN <span>UNITED</span></span>
       </a>
-      <nav>
+      <nav aria-label="Primary">
         <a href="#mission">MISSION</a>
-        <a href="#pillars">OUR PILLARS</a>
+        <a href="#participate">PARTICIPATE</a>
+        <a href="/organizations.html">ORGANIZATIONS</a>
         <a href="/about.html">ABOUT</a>
         <a href="/litepaper.html">LITEPAPER ↗</a>
-        <a href="https://raydium.io/swap/?inputMint=So11111111111111111111111111111111111111112&outputMint=FxtNfwjqEspDV57cret5fuSxd2evv1cvSWJ1G3RDHSH4" class="nav-buy" target="_blank" rel="noopener noreferrer">BUY ESTR ↗</a>
+        <a href="/buy.html" class="nav-buy">ESTR QUOTE</a>
         <a href="/terminal.html" class="nav-terminal">ESTR TERMINAL ↗</a>
       </nav>
     </header>
 
-    <main>
+    <main id="main">
       <section class="home-hero">
         <div class="home-hero-content">
-          <p class="eyebrow">A COMMUNITY INITIATIVE · CANADA</p>
-          <h1>A Community<br><span>Reunited.</span></h1>
-          <p class="home-lead">
+          <p class="eyebrow" data-content="home.eyebrow">A COMMUNITY INITIATIVE · CANADA</p>
+          <h1><span class="home-headline" data-content="home.headline">A Community</span><br><span data-content="home.headlineAccent">Reunited.</span></h1>
+          <p class="home-lead" data-content="home.lead">
             A future built on connection, solidarity, visibility,
             and the belief that every transgender person deserves
             a place to belong.
@@ -96,8 +103,55 @@
         </div>
       </section>
 
+      <section class="home-vision" id="participate">
+        <p class="eyebrow">03 / HOW TO PARTICIPATE</p>
+        <h2>You belong here.<br><span>With or without ESTR.</span></h2>
+        <p>
+          Community participation does not require buying, holding, or
+          trading a token. People can take part through conversation,
+          feedback, volunteering, and community initiatives.
+        </p>
+        <p>
+          Estrogen United is still founder-led. There is no public
+          membership directory, completed funding round, or claimed
+          organizational partnership at this stage.
+        </p>
+      </section>
+
+      <section class="home-pillars" id="estr">
+        <div class="home-section-heading">
+          <div>
+            <p class="eyebrow">04 / WHAT ESTR IS</p>
+            <h2>A tool for transparency.<br><span>Not the whole project.</span></h2>
+          </div>
+          <p>ESTR is one part of Estrogen United, not its identity.</p>
+        </div>
+        <div class="home-pillar-grid">
+          <article class="home-pillar">
+            <span>DOES</span>
+            <h3>Public token record</h3>
+            <p>ESTR is an experimental Solana token whose supply and authorities can be checked on the public terminal.</p>
+          </article>
+          <article class="home-pillar">
+            <span>DOES</span>
+            <h3>Optional market access</h3>
+            <p>People who choose to acquire ESTR can review a market quote here and use the existing Raydium market.</p>
+          </article>
+          <article class="home-pillar">
+            <span>DOES NOT</span>
+            <h3>Grant ownership</h3>
+            <p>Holding ESTR does not confer voting rights, project control, or a claim on community funds.</p>
+          </article>
+          <article class="home-pillar">
+            <span>DOES NOT</span>
+            <h3>Promise returns</h3>
+            <p>ESTR is not a share, donation receipt, or guarantee of financial return, services, or charitable status.</p>
+          </article>
+        </div>
+      </section>
+
       <section class="home-vision">
-        <p class="eyebrow">03 / THE ROAD AHEAD</p>
+        <p class="eyebrow">05 / THE ROAD AHEAD</p>
         <h2>Built together.<br><span>Grown together.</span></h2>
         <p>
           We are starting with foundations: building relationships,
@@ -108,7 +162,7 @@
       </section>
 
       <section class="home-explore">
-        <p class="eyebrow">04 / EXPLORE ESTROGEN UNITED</p>
+        <p class="eyebrow">06 / EXPLORE ESTROGEN UNITED</p>
         <h2>See what we're building.</h2>
         <div class="home-explore-grid">
           <a href="/litepaper.html" class="home-explore-card">
@@ -116,8 +170,13 @@
             <h3>Project Litepaper ↗</h3>
             <p>Explore our mission, principles, token details, and roadmap.</p>
           </a>
+          <a href="/organizations.html" class="home-explore-card">
+            <span>02 / COMMUNITY ORGANIZATIONS</span>
+            <h3>Organizations ↗</h3>
+            <p>See how supported organizations may fit the mission, and what is not live yet.</p>
+          </a>
           <a href="/terminal.html" class="home-explore-card">
-            <span>02 / ON-CHAIN TRANSPARENCY</span>
+            <span>03 / ON-CHAIN TRANSPARENCY</span>
             <h3>ESTR Terminal ↗</h3>
             <p>Explore the ESTR token and its publicly verifiable Solana data.</p>
           </a>
@@ -128,7 +187,7 @@
     <footer class="home-footer">
       <div>
         <strong>ESTROGEN UNITED</strong>
-        <p>A COMMUNITY REUNITED.</p>
+        <p data-content="footer.tagline">A COMMUNITY REUNITED.</p>
       </div>
       <span>AN EARLY-STAGE COMMUNITY INITIATIVE · CANADA</span>
     </footer>

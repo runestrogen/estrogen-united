@@ -1,0 +1,75 @@
+import { readFile } from "node:fs/promises";
+
+let passed = 0;
+let failed = 0;
+
+function assert(condition: unknown, message: string): void {
+  if (condition) {
+    passed += 1;
+    console.log(`PASS ${message}`);
+    return;
+  }
+  failed += 1;
+  console.error(`FAIL ${message}`);
+}
+
+async function read(path: string): Promise<string> {
+  return readFile(new URL(path, import.meta.url), "utf8");
+}
+
+async function main(): Promise<void> {
+  const home = await read("../dashboard/index.html");
+  const about = await read("../dashboard/about.html");
+  const litepaper = await read("../dashboard/litepaper.html");
+  const organizations = await read("../dashboard/organizations.html");
+  const buy = await read("../dashboard/buy.html");
+  const terminal = await read("../dashboard/terminal.html");
+
+  assert(home.includes("You belong here."), "homepage explains participation without requiring ESTR");
+  assert(home.includes("DOES NOT"), "homepage states what ESTR does not represent");
+  assert(home.includes("/organizations.html"), "homepage links to the organizations page");
+  assert(!home.includes("mint authority remains active"), "homepage does not claim mint authority is active");
+  assert(!home.includes("/content.ts"), "homepage does not call unpublished CMS content");
+  assert(home.includes('href="#main"'), "homepage has a skip link");
+  assert(terminal.includes('href="/style.css"'), "terminal loads stylesheet before scripts");
+  assert(terminal.includes('href="#main"'), "terminal has a skip link");
+
+  assert(about.includes("The mint authority is disabled"), "about page states mint authority is disabled");
+  assert(about.includes("Token metadata is immutable"), "about page states metadata is immutable");
+  assert(!about.includes("mint authority remains"), "about page no longer says mint authority remains active");
+  assert(!about.includes("Token metadata is mutable"), "about page no longer says metadata is mutable");
+
+  assert(litepaper.includes("The mint authority is disabled"), "litepaper states mint authority is disabled");
+  assert(litepaper.includes("Token metadata is immutable"), "litepaper states metadata is immutable");
+  assert(!litepaper.includes("mint authority remains active"), "litepaper no longer says mint authority remains active");
+  assert(!litepaper.includes("Token metadata remains mutable"), "litepaper no longer says metadata remains mutable");
+
+  assert(
+    organizations.includes("No partnership, endorsement, or"),
+    "organizations page does not invent partnerships",
+  );
+  assert(
+    organizations.includes("Applications are closed") ||
+      organizations.includes("Submissions are closed"),
+    "organizations page says applications are closed",
+  );
+  assert(
+    organizations.includes("No completed grants claimed"),
+    "organizations page does not claim completed funding",
+  );
+
+  assert(buy.includes("Checkout is not enabled") || buy.includes("Checkout is not enabled, and participation"), "buy page says checkout is not enabled");
+  assert(buy.includes("does not place trades"), "buy page says it does not place trades");
+  assert(buy.includes("og:title"), "buy page has Open Graph metadata");
+  assert(buy.includes("/organizations.html"), "buy page links to organizations");
+  assert(buy.includes("/terminal.html"), "buy page links to the terminal");
+  assert(terminal.includes("Live token record."), "terminal heading describes the live token record");
+
+  console.log(`Public copy tests passed=${passed} failed=${failed}`);
+  if (failed > 0) process.exitCode = 1;
+}
+
+main().catch((error: unknown) => {
+  console.error(error instanceof Error ? error.message : "Public copy tests failed");
+  process.exitCode = 1;
+});

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100d18">
+  <meta name="description" content="Review an indicative ESTR market quote. Checkout is not enabled. Community participation does not require buying ESTR.">
+  <title>ESTR Quote | Estrogen United</title>
+  <link rel="canonical" href="https://estrogen-united.vercel.app/buy.html">
+  <meta property="og:title" content="ESTR Quote | Estrogen United">
+  <meta property="og:description" content="Indicative ESTR market quote. Checkout is not enabled, and participation does not require buying ESTR.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://estrogen-united.vercel.app/buy.html">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <img src="/estradiol.svg" alt="ESTR logo">
+        <span>ESTROGEN <span class="muted">UNITED</span></span>
+      </a>
+      <nav aria-label="Quote">
+        <a href="/">HOME</a>
+        <a href="/organizations.html">ORGANIZATIONS</a>
+        <a href="/litepaper.html">LITEPAPER ↗</a>
+        <a href="/terminal.html">ESTR TERMINAL ↗</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">ESTROGEN UNITED / MARKET QUOTE</p>
+          <h1>Review ESTR.</h1>
+          <p class="subtitle">An indicative quote only. Checkout is not enabled, and participation does not require buying ESTR.</p>
+        </div>
+      </section>
+      <section class="panel buy-panel">
+        <p class="eyebrow">01 / YOUR PURCHASE</p>
+        <h2>Choose your ESTR amount</h2>
+        <label for="quantity" class="metric-label">ESTR QUANTITY</label>
+        <input id="quantity" type="number" min="1" max="1" step="1" value="1" disabled>
+        <p id="inventory-status" class="metric-note">Checking available ESTR stock...</p>
+        <div class="detail-row"><span>Token</span><strong>ESTR</strong></div>
+        <div class="detail-row"><span>Network</span><strong>Solana Mainnet</strong></div>
+        <div class="buy-quote">
+          <span class="metric-label">SOL PAYMENT QUOTE</span>
+          <strong id="sol-quote">Not configured</strong>
+          <span class="metric-note">Purchase pricing is not configured yet.</span>
+        </div>
+        <p class="eyebrow">02 / YOUR WALLET</p>
+        <button id="connect-wallet" type="button">CONNECT SOLANA WALLET</button>
+        <p id="wallet-status" class="metric-note">No wallet connected.</p>
+        <div class="buy-summary">
+          <p class="eyebrow">03 / ORDER STATUS</p>
+          <strong id="order-status">Checkout is being prepared.</strong>
+          <p class="metric-note">Payments and automatic ESTR delivery are not enabled yet. No transaction will be requested.</p>
+          <p class="metric-note">The current public market path is <a href="https://raydium.io/swap/?inputMint=So11111111111111111111111111111111111111112&amp;outputMint=FxtNfwjqEspDV57cret5fuSxd2evv1cvSWJ1G3RDHSH4" target="_blank" rel="noopener noreferrer">Raydium</a>. This page does not place trades.</p>
+        </div>
+      </section>
+    </main>
+    <footer><span>ESTROGEN UNITED</span><a href="/">RETURN HOME ↗</a></footer>
+  </div>
+  <script type="module" src="/buy.ts"></script>
+</body>
+</html>

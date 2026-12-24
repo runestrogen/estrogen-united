@@ -4,10 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#100d18">
+  <meta name="description" content="About Estrogen United: a Canadian community initiative for transgender support, LGBTQ+ solidarity, and transparent ESTR token information.">
   <title>About & Transparency | Estrogen United</title>
+  <link rel="canonical" href="https://estrogen-united.vercel.app/about.html">
+  <meta property="og:title" content="About Estrogen United">
+  <meta property="og:description" content="Who Estrogen United is, how participation works, and what ESTR does and does not represent.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://estrogen-united.vercel.app/about.html">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="home-shell">
 
     <header class="home-nav">
@@ -15,14 +22,15 @@
         <img src="/estradiol.svg" alt="Estrogen United">
         <span>ESTROGEN <span>UNITED</span></span>
       </a>
-      <nav>
+      <nav aria-label="About">
         <a href="/">HOME</a>
+        <a href="/organizations.html">ORGANIZATIONS</a>
         <a href="/litepaper.html">LITEPAPER ↗</a>
         <a href="/terminal.html" class="nav-terminal">ESTR TERMINAL ↗</a>
       </nav>
     </header>
 
-    <main>
+    <main id="main">
       <section class="home-hero">
         <div class="home-hero-content">
           <p class="eyebrow">ESTROGEN UNITED · TRANSPARENCY</p>
@@ -84,18 +92,19 @@
           <div><span>Symbol</span><strong>ESTR</strong></div>
           <div><span>Network</span><strong>Solana Mainnet</strong></div>
           <div><span>Initial minted supply</span><strong>1,000,000 ESTR</strong></div>
-          <div><span>Intended maximum</span><strong>1,000,000 ESTR</strong></div>
+          <div><span>Mint authority</span><strong>Disabled</strong></div>
           <div><span>Freeze authority</span><strong>Disabled</strong></div>
+          <div><span>Metadata</span><strong>Immutable</strong></div>
         </div>
         <p>
-          The one-million-token maximum is a project commitment, not a
-          technically enforced blockchain limit. The mint authority remains
-          active and controlled by the dedicated ESTR wallet. Additional
-          minting is technically possible, although none is currently planned.
+          The mint authority is disabled, so additional ESTR cannot be minted.
+          Current circulating supply can be lower than the initial mint if
+          tokens have been burned. The ESTR Terminal shows the live on-chain
+          supply.
         </p>
         <p>
-          Token metadata is mutable. Its update authority is retained by
-          the dedicated ESTR wallet.
+          Token metadata is immutable. The dedicated ESTR wallet remains the
+          recorded update authority, but the metadata can no longer be changed.
         </p>
         <a href="/terminal.html" class="home-secondary">VIEW LIVE ON-CHAIN DATA ↗</a>
       </section>

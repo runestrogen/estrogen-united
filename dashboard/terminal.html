@@ -4,9 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#100d18" />
+  <meta name="description" content="Read-only ESTR terminal for live Solana supply, authorities, and public token activity." />
   <title>Estrogen United | ESTR Terminal</title>
+  <link rel="canonical" href="https://estrogen-united.vercel.app/terminal.html" />
+  <meta property="og:title" content="ESTR Terminal | Estrogen United" />
+  <meta property="og:description" content="Read-only Solana data for the ESTR token: supply, authorities, and public activity." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://estrogen-united.vercel.app/terminal.html" />
+  <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="/">
@@ -21,12 +29,12 @@
       </div>
     </header>
 
-    <main>
+    <main id="main">
       <section class="welcome">
         <div>
           <p class="eyebrow">ASSET MANAGEMENT / OVERVIEW</p>
-          <h1>Good evening.</h1>
-          <p class="subtitle">A community reunited. Your ESTR ecosystem at a glance.</p>
+          <h1>Live token record.</h1>
+          <p class="subtitle">A community reunited. Public ESTR supply, authorities, and activity.</p>
         </div>
         <div class="refresh-info">
           <span class="status-dot"></span>
@@ -46,7 +54,7 @@
         </div>
         <div class="hero-bottom">
           <span>Mint address</span>
-          <a href="https://explorer.solana.com/address/FxtNfwjqEspDV57cret5fuSxd2evv1cvSWJ1G3RDHSH4" target="_blank" rel="noreferrer">View on Solana Explorer ↗</a>
+          <a href="https://explorer.solana.com/address/FxtNfwjqEspDV57cret5fuSxd2evv1cvSWJ1G3RDHSH4" target="_blank" rel="noopener noreferrer">View on Solana Explorer ↗</a>
         </div>
       </section>
 
@@ -143,7 +151,7 @@
               <button class="copy-button" data-copy="FxtNfwjqEspDV57cret5fuSxd2evv1cvSWJ1G3RDHSH4">COPY</button>
             </div>
           </div>
-          <div class="detail-row"><span>Mint authority</span><strong class="good">Retained</strong></div>
+          <div class="detail-row"><span>Mint authority</span><strong id="mint-authority-config">Checking...</strong></div>
           <div class="detail-row"><span>Metadata account</span><strong id="metadata-status">Checking...</strong></div>
           <div class="detail-row"><span>RPC slot</span><strong id="rpc-slot">—</strong></div>
         </article>
@@ -160,7 +168,7 @@
               <button class="copy-button" data-copy="4hxgifgE65QDNTNLHB8PBXPYbnyDsyNkBDwdL4EJM1Mm">COPY</button>
             </div>
           </div>
-          <a class="explorer-link" href="https://explorer.solana.com/address/4hxgifgE65QDNTNLHB8PBXPYbnyDsyNkBDwdL4EJM1Mm" target="_blank" rel="noreferrer">Open wallet in Solana Explorer ↗</a>
+          <a class="explorer-link" href="https://explorer.solana.com/address/4hxgifgE65QDNTNLHB8PBXPYbnyDsyNkBDwdL4EJM1Mm" target="_blank" rel="noopener noreferrer">Open wallet in Solana Explorer ↗</a>
           <div class="wallet-address">
             <span>METADATA ACCOUNT</span>
             <div class="copy-address">
@@ -181,7 +189,7 @@
           </div>
           <div class="detail-row">
             <span>Freeze authority</span>
-            <strong class="good">Disabled</strong>
+            <strong id="freeze-authority-config">Checking...</strong>
           </div>
           <div class="detail-row">
             <span>Metadata update authority</span>
@@ -215,7 +223,7 @@
         </div>
         <div class="history-footer">
           <span>Latest 15 token-account transactions</span>
-          <a href="https://explorer.solana.com/address/Cpiu3ZE2Wd4xQW5BGEBubdomCbvc9i58LdBSuHQ7aH81" target="_blank" rel="noreferrer">View token account ↗</a>
+          <a href="https://explorer.solana.com/address/Cpiu3ZE2Wd4xQW5BGEBubdomCbvc9i58LdBSuHQ7aH81" target="_blank" rel="noopener noreferrer">View token account ↗</a>
         </div>
       </section>
     </main>

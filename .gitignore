@@ -17,3 +17,9 @@ dist/
 
 # Public deployment configuration
 !vercel.json
+
+# Private ESTR governance workspace
+/private/
+.vercel
+.env*
+!.env.example

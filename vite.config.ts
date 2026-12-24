@@ -1,24 +1,20 @@
 import { defineConfig } from "vite";
 import { resolve } from "node:path";
+import { estrRpcDevPlugin } from "./server/http/vite-rpc-plugin.js";
 
 export default defineConfig({
   root: "dashboard",
+  envDir: resolve("."),
+  plugins: [estrRpcDevPlugin()],
   server: {
     host: "127.0.0.1",
     port: 5173,
     strictPort: true,
-    proxy: {
-      "/rpc": {
-        target: "https://api.mainnet-beta.solana.com",
-        changeOrigin: true,
-        rewrite: path => path.replace(/^\/rpc/, "") || "/",
-        configure: proxy => {
-          proxy.on("proxyReq", proxyReq => {
-            proxyReq.removeHeader("origin");
-          });
-        },
-      },
-    },
+  },
+  preview: {
+    host: "127.0.0.1",
+    port: 4173,
+    strictPort: true,
   },
   build: {
     rolldownOptions: {
@@ -26,7 +22,9 @@ export default defineConfig({
         home: resolve("dashboard/index.html"),
         terminal: resolve("dashboard/terminal.html"),
         litepaper: resolve("dashboard/litepaper.html"),
-                         about: resolve("dashboard/about.html")
+        about: resolve("dashboard/about.html"),
+        buy: resolve("dashboard/buy.html"),
+        organizations: resolve("dashboard/organizations.html"),
       },
     },
     outDir: "../dist",
