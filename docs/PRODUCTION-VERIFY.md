@@ -1,0 +1,38 @@
+# ESTR production verification
+
+Use these checks after a public website release. Do not print secrets.
+
+## Pages
+
+- `https://estrogen-united.vercel.app/`
+- `/about.html`
+- `/litepaper.html`
+- `/organizations.html`
+- `/terminal.html`
+- `/buy.html`
+- `/robots.txt`
+- `/sitemap.xml`
+
+`/admin.html` and the CMS, organization, and reviewer APIs should stay unpublished until production Supabase configuration and migrations are approved.
+
+## RPC
+
+POST JSON to `/rpc` and `/api/rpc`.
+
+Allowed read methods used by the terminal include `getSlot`, `getTokenSupply`, and `getAccountInfo`.
+
+These must be rejected:
+
+- `getHealth`
+- `sendTransaction`
+- `simulateTransaction`
+- `requestAirdrop`
+- batch arrays
+- GET
+- non-JSON content types
+- bodies larger than 4096 bytes
+
+## Quote APIs
+
+- `/api/estr-inventory` should return the stock-wallet balance or a generic 503.
+- `/api/estr-price` should return a quote only when the public pair reports enough liquidity. A 503 with a generic error is expected when liquidity is too low.

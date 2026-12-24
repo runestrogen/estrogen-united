@@ -82,7 +82,7 @@ async function loadMarketPrice(): Promise<void> {
   } catch {
     marketPrice = null;
     solQuote.textContent = "Price unavailable";
-    if (quoteNote) quoteNote.textContent = "Market reference could not be loaded. No payment will be requested.";
+    if (quoteNote) quoteNote.textContent = "Market reference is unavailable or liquidity is too low. No payment will be requested.";
     orderStatus.textContent = "Price feed unavailable. Please try again later.";
   }
 }

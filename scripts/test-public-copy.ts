@@ -60,6 +60,7 @@ async function main(): Promise<void> {
 
   assert(buy.includes("Checkout is not enabled") || buy.includes("Checkout is not enabled, and participation"), "buy page says checkout is not enabled");
   assert(buy.includes("does not place trades"), "buy page says it does not place trades");
+  assert(buy.includes("enough liquidity"), "buy page explains when the quote stays unavailable");
   assert(buy.includes("og:title"), "buy page has Open Graph metadata");
   assert(buy.includes("/organizations.html"), "buy page links to organizations");
   assert(buy.includes("/terminal.html"), "buy page links to the terminal");

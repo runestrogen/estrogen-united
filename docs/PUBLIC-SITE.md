@@ -31,6 +31,8 @@ The public terminal posts read-only JSON-RPC to `/rpc`. Production must use the 
 
 The RPC proxy has no shared serverless rate limit. Process-local memory is not a production limiter.
 
+The quote API withholds a price when DEX Screener reports liquidity below 250 USD. That is a safety floor, not a promise that a market exists.
+
 ## What is not live
 
 - Organization applications
