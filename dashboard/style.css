@@ -1017,6 +1017,12 @@ footer {
   font-size: 14px;
 }
 
+.home-pillar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .home-vision {
   background: radial-gradient(ellipse at 80% 50%, rgba(150,95,220,.1), transparent 60%);
 }

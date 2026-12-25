@@ -512,6 +512,16 @@ async function main(): Promise<void> {
       faq.includes("Token metadata is immutable"),
     "FAQ states that mint and freeze authorities are disabled and metadata is immutable",
   );
+  assert(
+    home.includes("The quote stays unavailable when the public market feed lists no pair") &&
+      home.includes('href="/buy.html"') &&
+      !home.includes("review a market quote here and use the existing Raydium market"),
+    "homepage says the market quote can stay unavailable",
+  );
+  assert(
+    css.includes(".home-pillar a {\n  display: inline-flex;\n  align-items: center;\n  min-height: 44px;\n}"),
+    "homepage pillar links keep a 44px tap target",
+  );
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;
