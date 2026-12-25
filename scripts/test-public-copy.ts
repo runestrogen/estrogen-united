@@ -522,6 +522,10 @@ async function main(): Promise<void> {
     css.includes(".home-pillar a {\n  display: inline-flex;\n  align-items: center;\n  min-height: 44px;\n}"),
     "homepage pillar links keep a 44px tap target",
   );
+  assert(
+    buy.includes("INDICATIVE SOL QUOTE") && !buy.includes("SOL PAYMENT QUOTE"),
+    "quote page labels the SOL figure as indicative rather than a payment",
+  );
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;
