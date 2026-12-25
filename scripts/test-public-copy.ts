@@ -338,6 +338,11 @@ async function main(): Promise<void> {
     "primary and secondary buttons keep a readable text size",
   );
   assert(
+    css.includes(".copy-address code {") &&
+      css.includes("color: #d9c5f5;\n  font-size: 12px;"),
+    "copyable mint and wallet addresses keep a readable text size",
+  );
+  assert(
     about.includes("A later goal is to create opportunities for transgender people") &&
       !about.includes("We want to create opportunities for transgender people"),
     "about page describes participation opportunities as a later goal",
