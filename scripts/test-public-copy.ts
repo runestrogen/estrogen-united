@@ -357,6 +357,10 @@ async function main(): Promise<void> {
     "terminal copy buttons keep a readable text size",
   );
   assert(
+    css.includes('.panel-tag { font: 12px "DM Mono", monospace; color: var(--purple); letter-spacing: 1px; }'),
+    "terminal panel tags keep a readable text size",
+  );
+  assert(
     about.includes("A later goal is to create opportunities for transgender people") &&
       !about.includes("We want to create opportunities for transgender people"),
     "about page describes participation opportunities as a later goal",

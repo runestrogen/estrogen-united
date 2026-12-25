@@ -150,7 +150,7 @@ h1 { font-size: clamp(30px, 5vw, 42px); letter-spacing: -2px; margin: 0; }
 .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
 .panel { padding: 23px; min-width: 0; }
 .panel-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
-.panel-tag { font: 10px "DM Mono", monospace; color: var(--purple); letter-spacing: 1px; }
+.panel-tag { font: 12px "DM Mono", monospace; color: var(--purple); letter-spacing: 1px; }
 
 .detail-row {
   display: flex;
