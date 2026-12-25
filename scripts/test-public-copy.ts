@@ -147,6 +147,11 @@ async function main(): Promise<void> {
       buy.includes("Do not send wallet secrets to anyone claiming to represent this project."),
     "quote page publishes the official website address",
   );
+  assert(
+    terminal.includes("The official website is https://estrogen-united.vercel.app") &&
+      terminal.includes("Do not send wallet secrets to anyone claiming to represent this project."),
+    "terminal publishes the official website address",
+  );
   assert(relaunch.includes("Estrogen United") && relaunch.includes("FxtNfwjqEspDV57cret5fuSxd2evv1cvSWJ1G3RDHSH4"), "relaunch page uses the on-chain name and mint");
   assert(!pages.some((page) => page.includes("guaranteed returns") || page.includes("exchange listing is live")), "public pages do not promise returns or live listings");
   assert(about.includes("FxtNfwjqEspDV57cret5fuSxd2evv1cvSWJ1G3RDHSH4"), "about page publishes the mint address");
