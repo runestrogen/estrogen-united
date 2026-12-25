@@ -34,13 +34,14 @@
       <nav id="site-nav" class="site-nav" aria-label="Primary">
         <a href="#mission">MISSION</a>
         <a href="#participate">PARTICIPATE</a>
-        <a href="/about.html">ABOUT</a>
-        <a href="/faq.html">FAQ</a>
-        <a href="/mining.html">MINING</a>
-        <a href="/organizations.html">ORGANIZATIONS</a>
-        <a href="/litepaper.html">LITEPAPER</a>
-        <a href="/buy.html" class="nav-buy">ESTR QUOTE</a>
-        <a href="/terminal.html" class="nav-terminal">ESTR TERMINAL</a>
+        <a href="/about.html" data-content="nav.about">ABOUT</a>
+        <a href="/faq.html" data-content="nav.faq">FAQ</a>
+        <a href="/mining.html" data-content="nav.mining">MINING</a>
+        <a href="/relaunch.html">RELAUNCH PREP</a>
+        <a href="/organizations.html" data-content="nav.organizations">ORGANIZATIONS</a>
+        <a href="/litepaper.html" data-content="nav.litepaper">LITEPAPER</a>
+        <a href="/buy.html" class="nav-buy" data-content="nav.quote">ESTR QUOTE</a>
+        <a href="/terminal.html" class="nav-terminal" data-content="nav.terminal">ESTR TERMINAL</a>
       </nav>
     </header>
 
@@ -55,8 +56,8 @@
             a place to belong.
           </p>
           <div class="home-actions">
-            <a href="#mission" class="home-primary">DISCOVER OUR MISSION ↓</a>
-            <a href="/litepaper.html" class="home-secondary">READ THE LITEPAPER ↗</a>
+            <a href="#mission" class="home-primary" data-content="button.primaryLabel" data-content-href="button.primaryHref">DISCOVER OUR MISSION ↓</a>
+            <a href="/litepaper.html" class="home-secondary" data-content="button.secondaryLabel" data-content-href="button.secondaryHref">READ THE LITEPAPER ↗</a>
           </div>
         </div>
         <div class="home-hero-mark">
@@ -69,7 +70,7 @@
       <section class="home-mission" id="mission">
         <p class="eyebrow">01 / OUR MISSION</p>
         <h2>More than a token.<br><span>A community with purpose.</span></h2>
-        <p>
+        <p data-content="home.missionBody">
           Estrogen United is an early-stage Canadian community initiative
           focused on supporting transgender people, strengthening LGBTQ+
           solidarity, and exploring responsible ways technology can
@@ -117,7 +118,7 @@
       <section class="home-vision" id="participate">
         <p class="eyebrow">03 / HOW TO PARTICIPATE</p>
         <h2>You belong here.<br><span>With or without ESTR.</span></h2>
-        <p>
+        <p data-content="community.description">
           Community participation does not require buying, holding, or
           trading a token. People can take part through conversation,
           feedback, volunteering, and community initiatives.
@@ -141,7 +142,7 @@
           <article class="home-pillar">
             <span>DOES</span>
             <h3>Public token record</h3>
-            <p>ESTR is an experimental Solana token whose supply and authorities can be checked on the public terminal.</p>
+            <p data-content="token.intro">ESTR is an experimental Solana token whose supply and authorities can be checked on the public terminal.</p>
           </article>
           <article class="home-pillar">
             <span>DOES</span>
@@ -151,7 +152,7 @@
           <article class="home-pillar">
             <span>DOES NOT</span>
             <h3>Grant ownership</h3>
-            <p>Holding ESTR does not confer voting rights, project control, or a claim on community funds.</p>
+            <p data-content="token.utility">Holding ESTR does not confer voting rights, project control, or a claim on community funds.</p>
           </article>
           <article class="home-pillar">
             <span>DOES NOT</span>
@@ -191,17 +192,17 @@
             <h3>ESTR Terminal ↗</h3>
             <p>Explore the ESTR token and its publicly verifiable Solana data.</p>
           </a>
-          <a href="/faq.html" class="home-explore-card">
+          <a href="/faq.html" class="home-explore-card" data-section="section.faq.visible">
             <span>04 / QUESTIONS</span>
             <h3>FAQ ↗</h3>
             <p>Read what is live, what is planned, and what is not claimed.</p>
           </a>
-          <a href="/mining.html" class="home-explore-card">
+          <a href="/mining.html" class="home-explore-card" data-section="section.mining.visible">
             <span>05 / MINING RESEARCH</span>
             <h3>Mining status ↗</h3>
             <p>See why live ESTR is not mined and what remains research only.</p>
           </a>
-          <a href="/relaunch.html" class="home-explore-card">
+          <a href="/relaunch.html" class="home-explore-card" data-section="section.relaunch.visible">
             <span>06 / PREPARATION</span>
             <h3>Relaunch notes ↗</h3>
             <p>Review the existing token record. No relaunch has been published.</p>
@@ -221,7 +222,7 @@
         <a href="/relaunch.html">RELAUNCH PREP</a>
         <a href="/about.html">ABOUT</a>
       </nav>
-      <span>AN EARLY-STAGE COMMUNITY INITIATIVE · CANADA</span>
+      <span data-content="footer.note">AN EARLY-STAGE COMMUNITY INITIATIVE · CANADA</span>
     </footer>
 
   </div>
