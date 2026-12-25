@@ -124,6 +124,8 @@ async function main(): Promise<void> {
   assert(buy.includes("Estrogen United · ESTR"), "buy page uses the on-chain token name");
   assert(buy.includes("public ESTR inventory record"), "buy page describes a public inventory record instead of checkout stock");
   assert(buy.includes('aria-describedby="inventory-status"'), "buy quantity is described by the inventory status");
+  assert(buy.includes("<noscript>") && buy.includes("needs JavaScript to load the public inventory record"), "buy page explains the JavaScript requirement");
+  assert(terminal.includes("<noscript>") && terminal.includes("Live token data needs JavaScript"), "terminal explains the JavaScript requirement");
   assert(
     terminal.includes('type="button" data-copy="FxtNfwjqEspDV57cret5fuSxd2evv1cvSWJ1G3RDHSH4"') &&
       terminal.includes('aria-label="Copy mint address"'),
