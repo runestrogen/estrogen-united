@@ -323,6 +323,16 @@ async function main(): Promise<void> {
     "terminal last-updated status keeps a readable text size",
   );
   assert(
+    css.includes(".home-nav nav a,\n.topbar nav.site-nav a {") &&
+      css.includes("font-size: 12px;\n  letter-spacing: 1px;\n}\n\n.home-nav nav a:hover"),
+    "desktop navigation links keep a readable text size",
+  );
+  assert(
+    css.includes(".footer-nav a {") &&
+      css.includes("color: #d4baff;\n  font-family: \"DM Mono\", monospace;\n  font-size: 12px;"),
+    "footer links keep a readable text size",
+  );
+  assert(
     about.includes("A later goal is to create opportunities for transgender people") &&
       !about.includes("We want to create opportunities for transgender people"),
     "about page describes participation opportunities as a later goal",
