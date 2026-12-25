@@ -417,6 +417,10 @@ async function main(): Promise<void> {
     "homepage section eyebrows keep a readable text size",
   );
   assert(
+    css.includes(".paper-version,\n.paper-section .eyebrow,\n.paper-card > span,\n.paper-roadmap article > span {\n  color: #b99aff;\n  font-family: \"DM Mono\", monospace;\n  font-size: 12px;\n  letter-spacing: 2px;\n}"),
+    "litepaper labels keep a readable text size",
+  );
+  assert(
     about.includes("A later goal is to create opportunities for transgender people") &&
       !about.includes("We want to create opportunities for transgender people"),
     "about page describes participation opportunities as a later goal",
