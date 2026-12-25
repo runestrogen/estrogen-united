@@ -19,6 +19,9 @@
   left: 12px;
   top: -40px;
   z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 8px 12px;
   background: #f2edf8;
   color: #100d18;
@@ -405,7 +408,9 @@ footer {
 }
 
 .paper-back {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   margin-bottom: 18px;
   color: #c3a1ff;
   text-decoration: none;
@@ -422,6 +427,9 @@ footer {
 }
 
 .paper-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: #c7bfd3;
   font-family: "DM Mono", monospace;
   font-size: 11px;
@@ -696,7 +704,11 @@ footer {
   gap: 25px;
 }
 
-.home-nav nav a {
+.home-nav nav a,
+.topbar nav.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: #c7bfd3;
   text-decoration: none;
   font-family: "DM Mono", monospace;
@@ -774,6 +786,19 @@ footer {
 }
 
 .home-actions a {
+  padding: 15px 19px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.home-primary,
+.home-secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 15px 19px;
   border-radius: 7px;
   text-decoration: none;

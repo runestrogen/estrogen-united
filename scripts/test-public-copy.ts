@@ -261,6 +261,17 @@ async function main(): Promise<void> {
   assert(css.includes(".footer-nav a") && css.includes("min-height: 44px"), "footer links keep a 44px tap target");
   assert(css.includes(".copy-button") && css.includes("min-height: 44px") && css.includes("min-width: 44px"), "terminal copy buttons keep a 44px tap target");
   assert(
+    css.includes(".home-nav nav a") &&
+      css.includes(".topbar nav.site-nav a") &&
+      css.includes(".paper-links a") &&
+      css.includes("min-height: 44px"),
+    "desktop navigation links keep a 44px tap target",
+  );
+  assert(
+    css.includes(".home-secondary") && css.includes(".skip-link") && css.includes(".paper-back") && css.includes("min-height: 44px"),
+    "secondary links, skip links, and the litepaper back link keep a 44px tap target",
+  );
+  assert(
     about.includes("A later goal is to create opportunities for transgender people") &&
       !about.includes("We want to create opportunities for transgender people"),
     "about page describes participation opportunities as a later goal",
