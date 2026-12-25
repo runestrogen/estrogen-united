@@ -629,6 +629,11 @@ async function main(): Promise<void> {
       terminal.includes("A later goal is to explore responsible ways to support existing community organizations."),
     "solidarity pillars describe a later goal rather than a current partnership program",
   );
+  assert(
+    about.includes("Explore the project.") &&
+      about.includes("The official website is https://estrogen-united.vercel.app. Do not send wallet secrets to anyone claiming to represent this project."),
+    "about explore section publishes the official website address",
+  );
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;
