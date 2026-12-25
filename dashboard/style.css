@@ -1004,7 +1004,7 @@ footer {
 }
 
 @media (max-width: 900px) {
-  .nav-toggle {
+  html.js .nav-toggle {
     display: inline-flex;
     min-height: 44px;
     min-width: 44px;
@@ -1025,7 +1025,6 @@ footer {
   .site-nav,
   .paper-header .site-nav,
   .topbar nav.site-nav {
-    display: none;
     width: 100%;
     flex-direction: column;
     align-items: flex-start;
@@ -1034,9 +1033,15 @@ footer {
     padding: 8px 0 16px;
   }
 
-  .site-nav.is-open,
-  .paper-header .site-nav.is-open,
-  .topbar nav.site-nav.is-open {
+  html.js .site-nav,
+  html.js .paper-header .site-nav,
+  html.js .topbar nav.site-nav {
+    display: none;
+  }
+
+  html.js .site-nav.is-open,
+  html.js .paper-header .site-nav.is-open,
+  html.js .topbar nav.site-nav.is-open {
     display: flex;
   }
 

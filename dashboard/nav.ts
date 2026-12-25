@@ -1,3 +1,5 @@
+document.documentElement.classList.add("js");
+
 const toggle = document.querySelector<HTMLButtonElement>(".nav-toggle");
 const nav = document.querySelector<HTMLElement>("#site-nav");
 

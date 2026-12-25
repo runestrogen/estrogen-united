@@ -110,6 +110,14 @@ async function main(): Promise<void> {
     "public pages include the mobile menu button, site nav, and nav script",
   );
   assert(css.includes("min-height: 44px"), "mobile navigation controls keep a 44px tap target");
+  const navScript = await read("../dashboard/nav.ts");
+  assert(
+    navScript.includes('classList.add("js")') &&
+      css.includes("html.js .site-nav") &&
+      css.includes("html.js .nav-toggle"),
+    "mobile navigation stays available when JavaScript does not run",
+  );
+
   assert(home.includes("/faq.html") && home.includes("/mining.html") && home.includes("/relaunch.html"), "homepage links FAQ, mining, and relaunch preparation");
   assert(!home.includes("/content.ts"), "homepage still does not call unpublished CMS content");
   assert(pages.every((page) => !page.includes("/content.ts")), "public pages still do not call unpublished CMS content");
