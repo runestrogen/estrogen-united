@@ -394,6 +394,10 @@ async function main(): Promise<void> {
     "terminal pillar numbers keep a readable text size",
   );
   assert(
+    css.includes(".paper-footer small {\n  font-size: 12px;\n}"),
+    "litepaper footer note keeps a readable text size",
+  );
+  assert(
     about.includes("A later goal is to create opportunities for transgender people") &&
       !about.includes("We want to create opportunities for transgender people"),
     "about page describes participation opportunities as a later goal",
