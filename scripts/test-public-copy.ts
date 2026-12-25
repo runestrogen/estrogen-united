@@ -526,6 +526,11 @@ async function main(): Promise<void> {
     buy.includes("INDICATIVE SOL QUOTE") && !buy.includes("SOL PAYMENT QUOTE"),
     "quote page labels the SOL figure as indicative rather than a payment",
   );
+  assert(
+    home.includes('href="/buy.html" class="home-explore-card"') &&
+      home.includes("Checkout is not enabled. The indicative quote can stay unavailable."),
+    "homepage explore section links the quote page",
+  );
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;
