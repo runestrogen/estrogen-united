@@ -384,6 +384,11 @@ async function main(): Promise<void> {
     "quote and terminal topbar links keep a readable text size",
   );
   assert(
+    css.includes(".mission-origin {") &&
+      css.includes("color: var(--purple);\n  font: 12px \"DM Mono\", monospace;\n  letter-spacing: 1.3px;"),
+    "terminal mission origin label keeps a readable text size",
+  );
+  assert(
     about.includes("A later goal is to create opportunities for transgender people") &&
       !about.includes("We want to create opportunities for transgender people"),
     "about page describes participation opportunities as a later goal",

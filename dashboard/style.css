@@ -359,7 +359,7 @@ footer {
   display: inline-block;
   margin-top: 12px;
   color: var(--purple);
-  font: 10px "DM Mono", monospace;
+  font: 12px "DM Mono", monospace;
   letter-spacing: 1.3px;
 }
 
