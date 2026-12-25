@@ -743,9 +743,17 @@ footer {
   letter-spacing: 1px;
 }
 
-.home-nav nav a:hover,
+.home-nav nav a:hover {
+  color: #ffffff;
+}
+
+.home-nav nav a[aria-current="page"],
+.topbar nav.site-nav a[aria-current="page"],
+.paper-links a[aria-current="page"],
 .site-nav a[aria-current="page"] {
   color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .home-nav nav .nav-terminal {

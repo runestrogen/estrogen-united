@@ -339,6 +339,12 @@ async function main(): Promise<void> {
     "desktop navigation links keep a readable text size",
   );
   assert(
+    css.includes(".home-nav nav a[aria-current=\"page\"],\n.topbar nav.site-nav a[aria-current=\"page\"],\n.paper-links a[aria-current=\"page\"],\n.site-nav a[aria-current=\"page\"] {") &&
+      css.includes("text-decoration: underline;\n  text-underline-offset: 4px;") &&
+      pages.filter((page) => page !== notFound).every((page) => page.includes('aria-current="page"')),
+    "current navigation page is marked with more than color",
+  );
+  assert(
     css.includes(".footer-nav a {") &&
       css.includes("color: #d4baff;\n  font-family: \"DM Mono\", monospace;\n  font-size: 12px;"),
     "footer links keep a readable text size",
