@@ -302,6 +302,11 @@ async function main(): Promise<void> {
     "participation pillars describe a later goal rather than a current technology program",
   );
   assert(
+    litepaper.includes("transgender people deserve the chance to connect") &&
+      !litepaper.includes("deserve spaces where they can connect"),
+    "litepaper introduction does not imply a current gathering space",
+  );
+  assert(
     /<footer[\s\S]*<a href="\/about\.html"[^>]*>ABOUT<\/a>/.test(buy),
     "quote footer links to the about page",
   );
