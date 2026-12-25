@@ -187,6 +187,13 @@ async function main(): Promise<void> {
   );
 
   assert(
+    /<footer[\s\S]*<a href="\/terminal\.html"[^>]*>ESTR TERMINAL<\/a>/.test(home) &&
+      /<footer[\s\S]*<a href="\/terminal\.html"[^>]*>ESTR TERMINAL<\/a>/.test(buy) &&
+      /<footer[\s\S]*<a href="\/terminal\.html"[^>]*>ESTR TERMINAL<\/a>/.test(litepaper),
+    "homepage, quote, and litepaper keep the public terminal in the footer",
+  );
+
+  assert(
     home.includes("A later goal is source-backed information") &&
       litepaper.includes("A later goal is source-backed information") &&
       terminal.includes("A later goal is to document developments") &&
