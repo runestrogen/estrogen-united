@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 
 let passed = 0;
@@ -134,6 +135,10 @@ async function main(): Promise<void> {
   );
 
   assert(home.includes("/faq.html") && home.includes("/mining.html") && home.includes("/relaunch.html"), "homepage links FAQ, mining, and relaunch preparation");
+  assert(
+    !existsSync(new URL("../dashboard/public/Neon ESTR Estrogen United Token.png", import.meta.url)),
+    "unused token image is not published from the public folder",
+  );
   assert(
     /<nav id="site-nav"[^>]*>[\s\S]*<a href="\/"[^>]*>HOME<\/a>/.test(home) &&
       home.includes('href="#mission"') &&
