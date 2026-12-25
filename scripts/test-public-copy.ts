@@ -550,6 +550,12 @@ async function main(): Promise<void> {
     css.includes(".paper-section a {\n  display: inline-flex;\n  align-items: center;\n  min-height: 44px;"),
     "litepaper body links keep a 44px tap target",
   );
+  assert(
+    faq.includes('href="/buy.html" class="home-explore-card"') &&
+      faq.includes('href="/terminal.html" class="home-explore-card"') &&
+      faq.includes("Checkout is not enabled. The indicative quote can stay unavailable."),
+    "FAQ explore section links the quote and terminal pages",
+  );
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;
