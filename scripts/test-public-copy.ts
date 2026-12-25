@@ -178,8 +178,14 @@ async function main(): Promise<void> {
       faq.indexOf("What is the token name and ticker?") < faq.indexOf("What is the current supply?") &&
       faq.indexOf("What is the current supply?") < faq.indexOf("Why is the market quote sometimes unavailable?") &&
       faq.indexOf("Why is the market quote sometimes unavailable?") < faq.indexOf("Are organization applications open?") &&
-      faq.indexOf("Are organization applications open?") < faq.indexOf("Does holding ESTR grant governance rights?"),
+      faq.indexOf("Are organization applications open?") < faq.indexOf("Does holding ESTR grant governance rights?") &&
+      faq.indexOf("Does holding ESTR grant governance rights?") < faq.indexOf("How do I know this is the official website?"),
     "FAQ questions appear in a readable order",
+  );
+  assert(
+    faq.includes("The official website is https://estrogen-united.vercel.app") &&
+      faq.includes("Do not send wallet secrets to anyone claiming to represent this project."),
+    "FAQ explains how to recognize the official website",
   );
   assert(faq.includes("Questions about the project today"), "FAQ has a section heading for the question list");
   assert(
