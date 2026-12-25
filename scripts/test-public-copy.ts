@@ -194,6 +194,14 @@ async function main(): Promise<void> {
   );
 
   assert(
+    home.includes("hoping to build relationships") &&
+      !home.includes("foundations: building relationships") &&
+      terminal.includes("hoping to create opportunities for meaningful community impact") &&
+      !terminal.includes("and creating opportunities for meaningful community impact."),
+    "homepage and terminal describe relationship and impact work as hoped-for rather than completed",
+  );
+
+  assert(
     home.includes("A later goal is source-backed information") &&
       litepaper.includes("A later goal is source-backed information") &&
       terminal.includes("A later goal is to document developments") &&
