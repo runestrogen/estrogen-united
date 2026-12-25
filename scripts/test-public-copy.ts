@@ -118,6 +118,13 @@ async function main(): Promise<void> {
   assert(css.includes("min-height: 44px"), "mobile navigation controls keep a 44px tap target");
   assert(css.includes("select:focus-visible"), "select controls keep a visible keyboard focus style");
 
+  const buyScript = await read("../dashboard/buy.ts");
+  assert(
+    buyScript.includes("Phantom wallet not detected. Checkout is not enabled.") &&
+      !buyScript.includes("Install Phantom to continue."),
+    "quote wallet errors do not imply that checkout can continue",
+  );
+
   const navScript = await read("../dashboard/nav.ts");
   assert(
     navScript.includes('classList.add("js")') &&
@@ -142,6 +149,7 @@ async function main(): Promise<void> {
   assert(buy.includes("public ESTR inventory record"), "buy page describes a public inventory record instead of checkout stock");
   assert(buy.includes('aria-describedby="inventory-status"'), "buy quantity is described by the inventory status");
   assert(buy.includes("<noscript>") && buy.includes("needs JavaScript to load the public inventory record"), "buy page explains the JavaScript requirement");
+  assert(buy.includes("Connecting a wallet does not enable checkout or request a transaction."), "buy page says wallet connection does not enable checkout");
   assert(terminal.includes("<noscript>") && terminal.includes("Live token data needs JavaScript"), "terminal explains the JavaScript requirement");
   assert(
     terminal.includes('type="button" data-copy="FxtNfwjqEspDV57cret5fuSxd2evv1cvSWJ1G3RDHSH4"') &&

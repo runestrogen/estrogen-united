@@ -133,7 +133,7 @@ async function loadInventory(): Promise<void> {
 connectButton.addEventListener("click", async () => {
   const provider = getProvider();
   if (!provider) {
-    walletStatus.textContent = "Phantom wallet not detected. Install Phantom to continue.";
+    walletStatus.textContent = "Phantom wallet not detected. Checkout is not enabled.";
     return;
   }
 
