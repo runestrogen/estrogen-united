@@ -379,7 +379,7 @@ async function refreshTransactionHistory(): Promise<void> {
 
     if (signatures.length === 0) {
       count.textContent = "0 TRANSACTIONS";
-      container.textContent = "No transactions found for this account.";
+      container.textContent = "No recent transactions were found for this token account.";
       return;
     }
 
@@ -493,7 +493,7 @@ async function refreshTransactionHistory(): Promise<void> {
   } catch (error) {
     console.error("ESTR transaction history failed:", error);
     count.textContent = "ERROR";
-    container.textContent = "Could not load transactions.";
+    container.textContent = "Transaction history is temporarily unavailable. You can still inspect the token account on Solana Explorer.";
   } finally {
     historyRefreshInFlight = false;
   }

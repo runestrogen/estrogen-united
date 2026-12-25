@@ -33,7 +33,7 @@ async function main(): Promise<void> {
   );
   assert(
     terminal.includes("Live token data is temporarily unavailable.") &&
-      terminal.includes("Could not load transactions.") &&
+      terminal.includes("Transaction history is temporarily unavailable.") &&
       !terminal.includes('error instanceof Error ? error.message'),
     "terminal does not surface raw RPC error messages",
   );

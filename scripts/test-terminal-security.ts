@@ -61,7 +61,8 @@ async function main(): Promise<void> {
   );
   assert(
     source.includes("Live token data is temporarily unavailable.") &&
-      source.includes('container.textContent = "Could not load transactions."'),
+      source.includes('container.textContent = "Transaction history is temporarily unavailable. You can still inspect the token account on Solana Explorer."') &&
+      source.includes('container.textContent = "No recent transactions were found for this token account."'),
     "terminal shows generic messages when live data fails",
   );
   assert(
