@@ -160,7 +160,16 @@ h1 { font-size: clamp(30px, 5vw, 42px); letter-spacing: -2px; margin: 0; }
 
 .wallet-address { padding: 12px 0; }
 .wallet-address code { display: block; margin-top: 9px; color: #d7c5ef; font: 11px "DM Mono", monospace; overflow-wrap: anywhere; }
-.explorer-link { display: inline-block; font-size: 12px; margin: 8px 0; }
+.explorer-link,
+.hero-bottom a,
+.history-footer a,
+noscript a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.explorer-link { font-size: 12px; margin: 8px 0; }
 
 footer {
   display: flex;

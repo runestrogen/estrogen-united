@@ -281,6 +281,14 @@ async function main(): Promise<void> {
     "brand links keep a 44px tap target",
   );
   assert(
+    css.includes(".explorer-link") &&
+      css.includes(".hero-bottom a") &&
+      css.includes(".history-footer a") &&
+      css.includes("noscript a") &&
+      css.includes("min-height: 44px"),
+    "terminal explorer and noscript links keep a 44px tap target",
+  );
+  assert(
     about.includes("A later goal is to create opportunities for transgender people") &&
       !about.includes("We want to create opportunities for transgender people"),
     "about page describes participation opportunities as a later goal",
