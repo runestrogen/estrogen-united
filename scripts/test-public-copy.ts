@@ -587,6 +587,16 @@ async function main(): Promise<void> {
       terminal.includes("This website does not place trades."),
     "terminal says checkout is not enabled and links the quote page",
   );
+  assert(
+    organizations.includes("This website does not place trades.") &&
+      organizations.includes('href="/buy.html"') &&
+      organizations.includes("Checkout is not enabled."),
+    "organizations page says the quote page is indicative and checkout is not enabled",
+  );
+  assert(
+    css.includes(".home-explore p a {\n  display: inline-flex;\n  align-items: center;\n  min-height: 44px;"),
+    "organizations body links keep a 44px tap target",
+  );
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;
