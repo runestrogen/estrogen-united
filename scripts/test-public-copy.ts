@@ -41,6 +41,12 @@ async function main(): Promise<void> {
     "solidarity pillars describe partnership exploration rather than current partnerships",
   );
   assert(home.includes("/organizations.html"), "homepage links to the organizations page");
+  assert(
+    home.includes("See how community organizations may fit the mission") &&
+      !home.includes("See how supported organizations may fit the mission"),
+    "homepage does not describe organizations as already supported",
+  );
+
   assert(!home.includes("mint authority remains active"), "homepage does not claim mint authority is active");
   assert(!home.includes("/content.ts"), "homepage does not call unpublished CMS content");
   assert(pages.every((page) => !page.includes("/content.ts")), "public pages do not call unpublished CMS content");
