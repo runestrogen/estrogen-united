@@ -29,6 +29,7 @@ async function main(): Promise<void> {
   const relaunch = await read("../dashboard/relaunch.html");
   const notFound = await read("../dashboard/404.html");
   const tsconfig = await read("../tsconfig.json");
+  const css = await read("../dashboard/style.css");
   const pages = [home, about, litepaper, organizations, buy, terminal, faq, mining, relaunch, notFound];
 
   assert(home.includes("You belong here."), "homepage explains participation without requiring ESTR");
@@ -108,6 +109,7 @@ async function main(): Promise<void> {
     pages.every((page) => page.includes('class="nav-toggle"') && page.includes('id="site-nav"') && page.includes("/nav.ts")),
     "public pages include the mobile menu button, site nav, and nav script",
   );
+  assert(css.includes("min-height: 44px"), "mobile navigation controls keep a 44px tap target");
   assert(home.includes("/faq.html") && home.includes("/mining.html") && home.includes("/relaunch.html"), "homepage links FAQ, mining, and relaunch preparation");
   assert(!home.includes("/content.ts"), "homepage still does not call unpublished CMS content");
   assert(pages.every((page) => !page.includes("/content.ts")), "public pages still do not call unpublished CMS content");

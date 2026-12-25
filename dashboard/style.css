@@ -1006,6 +1006,10 @@ footer {
 @media (max-width: 900px) {
   .nav-toggle {
     display: inline-flex;
+    min-height: 44px;
+    min-width: 44px;
+    align-items: center;
+    justify-content: center;
   }
 
   .home-nav,
@@ -1034,6 +1038,15 @@ footer {
   .paper-header .site-nav.is-open,
   .topbar nav.site-nav.is-open {
     display: flex;
+  }
+
+  .site-nav a,
+  .paper-header .site-nav a,
+  .topbar nav.site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 0;
   }
 
   .paper-header .nav-toggle {
