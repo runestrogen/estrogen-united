@@ -254,6 +254,13 @@ async function main(): Promise<void> {
       !about.includes("We want to create opportunities for transgender people"),
     "about page describes participation opportunities as a later goal",
   );
+  assert(
+    about.includes("any future partner organizations") &&
+      organizations.includes("any future partner organizations") &&
+      !about.includes("belonging to partner organizations") &&
+      !organizations.includes("to partner organizations must remain"),
+    "about and organizations pages do not imply current partner organizations",
+  );
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;
