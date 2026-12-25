@@ -28,6 +28,7 @@ export default defineConfig({
         faq: resolve("dashboard/faq.html"),
         mining: resolve("dashboard/mining.html"),
         relaunch: resolve("dashboard/relaunch.html"),
+        notFound: resolve("dashboard/404.html"),
       },
     },
     outDir: "../dist",

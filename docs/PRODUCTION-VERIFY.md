@@ -13,6 +13,7 @@ Use these checks after a public website release. Do not print secrets.
 - `/faq.html`
 - `/mining.html`
 - `/relaunch.html`
+- an unknown path such as `/this-page-does-not-exist` should return the branded not-found page
 - `/robots.txt`
 - `/sitemap.xml`
 - `/og.png`

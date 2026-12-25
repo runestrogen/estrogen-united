@@ -13,6 +13,7 @@ This note covers the public website only. It does not authorize token, wallet, o
 - `/faq.html` frequently asked questions
 - `/mining.html` mining research status; no live mining network
 - `/relaunch.html` relaunch preparation; no relaunch has been published
+- `/404.html` branded not-found page for unknown addresses
 - `/og.png` social preview image
 - `/favicon.svg` site icon
 

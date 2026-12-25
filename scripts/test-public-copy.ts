@@ -27,8 +27,9 @@ async function main(): Promise<void> {
   const faq = await read("../dashboard/faq.html");
   const mining = await read("../dashboard/mining.html");
   const relaunch = await read("../dashboard/relaunch.html");
+  const notFound = await read("../dashboard/404.html");
   const tsconfig = await read("../tsconfig.json");
-  const pages = [home, about, litepaper, organizations, buy, terminal, faq, mining, relaunch];
+  const pages = [home, about, litepaper, organizations, buy, terminal, faq, mining, relaunch, notFound];
 
   assert(home.includes("You belong here."), "homepage explains participation without requiring ESTR");
   assert(home.includes("DOES NOT"), "homepage states what ESTR does not represent");
@@ -121,6 +122,12 @@ async function main(): Promise<void> {
       terminal.includes('id="market-quote" role="status"'),
     "quote and terminal loading states are announced as status text",
   );
+  assert(notFound.includes("PAGE NOT FOUND") && notFound.includes("RETURN HOME"), "missing pages have a branded not-found screen");
+  assert(notFound.includes('content="noindex"'), "not-found page is marked noindex");
+  assert(!notFound.includes("/content.ts"), "not-found page does not call unpublished CMS content");
+  assert(buy.includes('alt="Estrogen United"') && terminal.includes('alt="Estrogen United"'), "quote and terminal logos use the project name");
+  assert(buy.includes("/relaunch.html") && terminal.includes("/relaunch.html"), "quote and terminal link to relaunch preparation");
+  assert(terminal.includes("Explore responsible ways to support existing community organizations."), "terminal does not imply current partnerships");
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;
