@@ -199,6 +199,10 @@ async function main(): Promise<void> {
     "quote and terminal loading states are announced as status text",
   );
   assert(notFound.includes("PAGE NOT FOUND") && notFound.includes("RETURN HOME"), "missing pages have a branded not-found screen");
+  assert(
+    notFound.includes('href="/terminal.html"') && notFound.includes("VIEW THE TERMINAL"),
+    "not-found page links the public terminal",
+  );
   assert(notFound.includes('content="noindex"'), "not-found page is marked noindex");
   assert(!notFound.includes("/content.ts"), "not-found page does not call unpublished CMS content");
   assert(buy.includes('alt="Estrogen United"') && terminal.includes('alt="Estrogen United"'), "quote and terminal logos use the project name");
