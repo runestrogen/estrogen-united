@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 
 import "./style.css";
+import { quoteUnavailableNote, readPriceError } from "./quote-status.js";
 
 const MINT = "FxtNfwjqEspDV57cret5fuSxd2evv1cvSWJ1G3RDHSH4";
 const WALLET = "4hxgifgE65QDNTNLHB8PBXPYbnyDsyNkBDwdL4EJM1Mm";
@@ -328,9 +329,9 @@ async function refreshMarket(): Promise<void> {
       signal: AbortSignal.timeout(10000),
     });
     if (!response.ok) {
+      const apiError = await readPriceError(response);
       elements.marketQuote.textContent = "Unavailable";
-      elements.marketNote.textContent =
-        "Market reference is unavailable or liquidity is too low.";
+      elements.marketNote.textContent = quoteUnavailableNote(apiError);
       return;
     }
     const data = await response.json() as {

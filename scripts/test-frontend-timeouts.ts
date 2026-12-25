@@ -16,6 +16,7 @@ function assert(condition: unknown, message: string): void {
 async function main(): Promise<void> {
   const buy = await readFile(new URL("../dashboard/buy.ts", import.meta.url), "utf8");
   const terminal = await readFile(new URL("../dashboard/main.ts", import.meta.url), "utf8");
+  const quoteStatus = await readFile(new URL("../dashboard/quote-status.ts", import.meta.url), "utf8");
 
   assert(
     buy.includes('fetch("/api/estr-price"') && buy.includes("AbortSignal.timeout(10000)"),
@@ -42,8 +43,15 @@ async function main(): Promise<void> {
     "terminal times out hung market requests",
   );
   assert(
-    terminal.includes("Market reference is temporarily unavailable."),
-    "terminal shows a generic message when market data fails",
+    terminal.includes("quoteUnavailableNote") &&
+      quoteStatus.includes("Market reference is temporarily unavailable.") &&
+      quoteStatus.includes("The public market feed is unavailable. No quote is shown.") &&
+      quoteStatus.includes("liquidity below the safety floor"),
+    "terminal shows allowlisted market messages when the quote fails",
+  );
+  assert(
+    buy.includes("quoteUnavailableNote") && !buy.includes("liquidity is too low"),
+    "buy page distinguishes a missing market feed from low liquidity",
   );
 
   console.log(`Frontend timeout tests passed=${passed} failed=${failed}`);

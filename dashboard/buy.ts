@@ -1,4 +1,5 @@
 import "./style.css";
+import { quoteUnavailableNote, readPriceError } from "./quote-status.js";
 
 const quantity = document.querySelector<HTMLInputElement>("#quantity")!;
 const connectButton = document.querySelector<HTMLButtonElement>("#connect-wallet")!;
@@ -66,7 +67,14 @@ async function loadMarketPrice(): Promise<void> {
       cache: "no-store",
       signal: AbortSignal.timeout(10000),
     });
-    if (!response.ok) throw new Error("Price feed unavailable");
+    if (!response.ok) {
+      const apiError = await readPriceError(response);
+      marketPrice = null;
+      solQuote.textContent = "Price unavailable";
+      if (quoteNote) quoteNote.textContent = `${quoteUnavailableNote(apiError)} No payment will be requested.`;
+      orderStatus.textContent = "Price feed unavailable. Please try again later.";
+      return;
+    }
 
     const data = await response.json() as PriceResponse;
     if (
@@ -82,7 +90,7 @@ async function loadMarketPrice(): Promise<void> {
   } catch {
     marketPrice = null;
     solQuote.textContent = "Price unavailable";
-    if (quoteNote) quoteNote.textContent = "Market reference is unavailable or liquidity is too low. No payment will be requested.";
+    if (quoteNote) quoteNote.textContent = `${quoteUnavailableNote(undefined)} No payment will be requested.`;
     orderStatus.textContent = "Price feed unavailable. Please try again later.";
   }
 }
