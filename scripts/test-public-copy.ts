@@ -134,6 +134,7 @@ async function main(): Promise<void> {
   assert(mining.includes("Mining does not secure Solana") && mining.includes("No live mining dashboard"), "mining page distinguishes research from a live network");
   assert(!mining.includes("hash rate") && !mining.includes("Hash rate") || mining.includes("does not invent network hash rate"), "mining page does not invent hash-rate figures");
   assert(relaunch.includes("This page does not announce that a relaunch"), "relaunch page does not claim a published relaunch");
+  assert(relaunch.includes("The official website is https://estrogen-united.vercel.app"), "relaunch page publishes the official website address");
   assert(relaunch.includes("Estrogen United") && relaunch.includes("FxtNfwjqEspDV57cret5fuSxd2evv1cvSWJ1G3RDHSH4"), "relaunch page uses the on-chain name and mint");
   assert(!pages.some((page) => page.includes("guaranteed returns") || page.includes("exchange listing is live")), "public pages do not promise returns or live listings");
   assert(about.includes("FxtNfwjqEspDV57cret5fuSxd2evv1cvSWJ1G3RDHSH4"), "about page publishes the mint address");
