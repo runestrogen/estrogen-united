@@ -14,13 +14,17 @@ export async function GET(): Promise<Response> {
     const upstreamText = await readLimitedResponse(upstream, MAX_UPSTREAM_BYTES);
     if (upstreamText === null) throw new Error("DEX Screener response too large");
     const data = JSON.parse(upstreamText) as {
-      pairs?: Array<{ baseToken?: { address?: string }; priceUsd?: string; priceNative?: string; liquidity?: { usd?: number }; volume?: { h24?: number } }>
+      pairs?: Array<{ baseToken?: { address?: string }; priceUsd?: string; priceNative?: string; liquidity?: { usd?: number }; volume?: { h24?: number } }> | null
     };
-    const pair = data.pairs?.find(p => p.baseToken?.address === MINT);
-    const price = Number(pair?.priceUsd);
-    const nativePrice = Number(pair?.priceNative);
-    const liquidity = Number(pair?.liquidity?.usd);
-    if (!pair || !Number.isFinite(price) || price <= 0 || !Number.isFinite(nativePrice) || nativePrice <= 0 || !Number.isFinite(liquidity) || liquidity < 250) {
+    const pairs = Array.isArray(data.pairs) ? data.pairs : [];
+    const pair = pairs.find(p => p.baseToken?.address === MINT);
+    if (!pair) {
+      return Response.json({ error: "ESTR price feed unavailable" }, { status: 503 });
+    }
+    const price = Number(pair.priceUsd);
+    const nativePrice = Number(pair.priceNative);
+    const liquidity = Number(pair.liquidity?.usd);
+    if (!Number.isFinite(price) || price <= 0 || !Number.isFinite(nativePrice) || nativePrice <= 0 || !Number.isFinite(liquidity) || liquidity < 250) {
       return Response.json({ error: "ESTR price unavailable or liquidity too low" }, { status: 503 });
     }
     return Response.json({

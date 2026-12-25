@@ -88,6 +88,11 @@ async function main(): Promise<void> {
   assert(terminal.includes('id="token-name"') && terminal.includes('id="market-quote"'), "terminal shows live name and market quote");
   assert(terminal.includes("does not publish a holder count") && terminal.includes("View mint on Solana Explorer"), "terminal does not invent a holder list");
   assert(!buy.includes('max="1"'), "buy quantity is not capped at 1 before inventory loads");
+  assert(
+    terminal.indexOf("Transaction history") < terminal.indexOf("READ-ONLY MODE · NO TRANSACTIONS ENABLED") &&
+      terminal.indexOf("Holder information") < terminal.indexOf("READ-ONLY MODE · NO TRANSACTIONS ENABLED"),
+    "terminal footer comes after holder and transaction sections",
+  );
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;

@@ -96,6 +96,21 @@ async function main(): Promise<void> {
     assert(price.status === 503, "price rejects liquidity below 250 USD");
   });
 
+  await withMockedFetch(async () => {
+    return Response.json({
+      schemaVersion: "1.0.0",
+      pairs: null,
+      pair: null,
+    });
+  }, async () => {
+    const price = await getPrice();
+    const body = await price.json() as { error?: string };
+    assert(
+      price.status === 503 && body.error === "ESTR price feed unavailable",
+      "price withholds a quote when the public feed lists no pair",
+    );
+  });
+
   console.log(`Market handler tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;
 }
