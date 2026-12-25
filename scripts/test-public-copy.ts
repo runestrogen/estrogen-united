@@ -560,6 +560,11 @@ async function main(): Promise<void> {
       faq.includes("Checkout is not enabled. The indicative quote can stay unavailable."),
     "FAQ explore section links the quote and terminal pages",
   );
+  assert(
+    mining.includes('href="/faq.html" class="home-explore-card"') &&
+      mining.includes("Read what is live, what is planned, and what is not claimed."),
+    "mining explore section links the FAQ page",
+  );
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;
