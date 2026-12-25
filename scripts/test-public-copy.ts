@@ -249,6 +249,11 @@ async function main(): Promise<void> {
     "litepaper footer links to the about page",
   );
   assert(css.includes(".faq-list summary") && css.includes("min-height: 44px"), "FAQ questions keep a 44px tap target");
+  assert(
+    about.includes("A later goal is to create opportunities for transgender people") &&
+      !about.includes("We want to create opportunities for transgender people"),
+    "about page describes participation opportunities as a later goal",
+  );
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;
