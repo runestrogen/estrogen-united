@@ -993,6 +993,9 @@ footer {
   font-weight: 700;
   color: #f2edf8;
   padding: 4px 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
 }
 
 .faq-list details[open] summary {

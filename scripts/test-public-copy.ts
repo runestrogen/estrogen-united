@@ -247,6 +247,7 @@ async function main(): Promise<void> {
     /<footer[\s\S]*<a href="\/about\.html">ABOUT<\/a>/.test(litepaper),
     "litepaper footer links to the about page",
   );
+  assert(css.includes(".faq-list summary") && css.includes("min-height: 44px"), "FAQ questions keep a 44px tap target");
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;
