@@ -257,9 +257,31 @@ async function main(): Promise<void> {
   assert(
     about.includes("any future partner organizations") &&
       organizations.includes("any future partner organizations") &&
+      litepaper.includes("any future partner organizations") &&
       !about.includes("belonging to partner organizations") &&
-      !organizations.includes("to partner organizations must remain"),
-    "about and organizations pages do not imply current partner organizations",
+      !organizations.includes("to partner organizations must remain") &&
+      !litepaper.includes("intended for partners must be clearly distinguished"),
+    "about, organizations, and litepaper do not imply current partner organizations",
+  );
+  assert(
+    home.includes("A later goal is an inclusive space") &&
+      litepaper.includes("A later goal is an inclusive space") &&
+      terminal.includes("A later goal is a welcoming space") &&
+      !home.includes(">An inclusive space for transgender people") &&
+      !litepaper.includes(">An inclusive space for transgender people") &&
+      !terminal.includes(">A welcoming space for transgender people"),
+    "community pillars describe a later goal rather than a current gathering space",
+  );
+  assert(
+    home.includes("A later goal is technology that supports transparency") &&
+      litepaper.includes("A later goal is technology that supports transparency") &&
+      !home.includes(">Technology that supports transparency") &&
+      !litepaper.includes(">Technology that supports transparency"),
+    "participation pillars describe a later goal rather than a current technology program",
+  );
+  assert(
+    /<footer[\s\S]*<a href="\/about\.html"[^>]*>ABOUT<\/a>/.test(buy),
+    "quote footer links to the about page",
   );
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
