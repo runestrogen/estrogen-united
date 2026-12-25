@@ -30,14 +30,17 @@
         <img src="/estradiol.svg" alt="Estrogen United">
         <span>ESTROGEN <span>UNITED</span></span>
       </a>
-      <nav aria-label="Primary">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">MENU</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
         <a href="#mission">MISSION</a>
         <a href="#participate">PARTICIPATE</a>
-        <a href="/organizations.html">ORGANIZATIONS</a>
         <a href="/about.html">ABOUT</a>
-        <a href="/litepaper.html">LITEPAPER ↗</a>
+        <a href="/faq.html">FAQ</a>
+        <a href="/mining.html">MINING</a>
+        <a href="/organizations.html">ORGANIZATIONS</a>
+        <a href="/litepaper.html">LITEPAPER</a>
         <a href="/buy.html" class="nav-buy">ESTR QUOTE</a>
-        <a href="/terminal.html" class="nav-terminal">ESTR TERMINAL ↗</a>
+        <a href="/terminal.html" class="nav-terminal">ESTR TERMINAL</a>
       </nav>
     </header>
 
@@ -188,6 +191,21 @@
             <h3>ESTR Terminal ↗</h3>
             <p>Explore the ESTR token and its publicly verifiable Solana data.</p>
           </a>
+          <a href="/faq.html" class="home-explore-card">
+            <span>04 / QUESTIONS</span>
+            <h3>FAQ ↗</h3>
+            <p>Read what is live, what is planned, and what is not claimed.</p>
+          </a>
+          <a href="/mining.html" class="home-explore-card">
+            <span>05 / MINING RESEARCH</span>
+            <h3>Mining status ↗</h3>
+            <p>See why live ESTR is not mined and what remains research only.</p>
+          </a>
+          <a href="/relaunch.html" class="home-explore-card">
+            <span>06 / PREPARATION</span>
+            <h3>Relaunch notes ↗</h3>
+            <p>Review the existing token record. No relaunch has been published.</p>
+          </a>
         </div>
       </section>
     </main>
@@ -197,9 +215,16 @@
         <strong>ESTROGEN UNITED</strong>
         <p data-content="footer.tagline">A COMMUNITY REUNITED.</p>
       </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/faq.html">FAQ</a>
+        <a href="/mining.html">MINING</a>
+        <a href="/relaunch.html">RELAUNCH PREP</a>
+        <a href="/about.html">ABOUT</a>
+      </nav>
       <span>AN EARLY-STAGE COMMUNITY INITIATIVE · CANADA</span>
     </footer>
 
   </div>
+  <script type="module" src="/nav.ts"></script>
 </body>
 </html>

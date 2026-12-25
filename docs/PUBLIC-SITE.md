@@ -10,6 +10,9 @@ This note covers the public website only. It does not authorize token, wallet, o
 - `/organizations.html`
 - `/terminal.html`
 - `/buy.html` quote page; checkout is not enabled
+- `/faq.html` frequently asked questions
+- `/mining.html` mining research status; no live mining network
+- `/relaunch.html` relaunch preparation; no relaunch has been published
 - `/og.png` social preview image
 - `/favicon.svg` site icon
 

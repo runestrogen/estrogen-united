@@ -6,7 +6,7 @@ This repository branch publishes the Estrogen United website at `https://estroge
 - Token: ESTR
 - Tagline: A Community Reunited.
 
-The public site explains the community mission, token transparency, organization-support plans, and a quote-only ESTR page. Checkout, the website CMS, organization applications, and the reviewer workflow are not live.
+The public site explains the community mission, token transparency, organization-support plans, mining research status, relaunch preparation, and a quote-only ESTR page. Checkout, the website CMS, organization applications, and the reviewer workflow are not live. No coordinated token relaunch has been published.
 
 ## Local commands
 

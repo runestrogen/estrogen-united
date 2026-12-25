@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#100d1c">
+  <meta name="theme-color" content="#100d18">
   <meta name="description" content="Estrogen United litepaper: community mission, ESTR token facts, governance limits, and roadmap.">
   <title>Estrogen United | Litepaper</title>
   <link rel="canonical" href="https://estrogen-united.vercel.app/litepaper.html">
@@ -26,9 +26,14 @@
   <main class="paper-main" id="main">
     <header class="paper-header">
       <a href="/" class="paper-back">← BACK HOME</a>
-      <nav class="paper-links" aria-label="Litepaper">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">MENU</button>
+      <nav id="site-nav" class="site-nav paper-links" aria-label="Litepaper">
+        <a href="/">HOME</a>
         <a href="/about.html">ABOUT</a>
+        <a href="/faq.html">FAQ</a>
+        <a href="/mining.html">MINING</a>
         <a href="/organizations.html">ORGANIZATIONS</a>
+        <a href="/litepaper.html" aria-current="page">LITEPAPER</a>
         <a href="/buy.html">ESTR QUOTE</a>
         <a href="/terminal.html">ESTR TERMINAL</a>
       </nav>
@@ -78,6 +83,7 @@
         <div><span>Token name</span><strong>Estrogen United</strong></div>
         <div><span>Symbol</span><strong>ESTR</strong></div>
         <div><span>Network</span><strong>Solana Mainnet</strong></div>
+        <div><span>Mint</span><strong>FxtNfwjqEspDV57cret5fuSxd2evv1cvSWJ1G3RDHSH4</strong></div>
         <div><span>Token standard</span><strong>SPL Token</strong></div>
         <div><span>Decimals</span><strong>9</strong></div>
         <div><span>Initial minted supply</span><strong>1,000,000 ESTR</strong></div>
@@ -123,6 +129,7 @@
         <article><span>PHASE 02 · CONNECTION</span><h3>Build relationships</h3><p>Connect with Canadian LGBTQ+ organizations and explore responsible community partnerships.</p></article>
         <article><span>PHASE 03 · PARTICIPATION</span><h3>Expand community involvement</h3><p>Develop community feedback, participation, and accountability structures.</p></article>
         <article><span>PHASE 04 · LONG-TERM</span><h3>Explore sustainable organization</h3><p>Evaluate an independent nonprofit structure and broader community governance, subject to legal and operational review.</p></article>
+        <article><span>RESEARCH · NOT LIVE</span><h3>Investigate separate mining</h3><p>Study whether a separate proof-of-work network could later exist beside the Solana token. This would not secure Solana, and no public mining network is live.</p></article>
       </div>
       <p>These are intended development stages, not guaranteed deadlines or commitments.</p>
     </section>
@@ -140,9 +147,15 @@
       <img src="/estradiol.svg" alt="">
       <h2>ESTROGEN UNITED</h2>
       <p>A COMMUNITY REUNITED.</p>
-      <a href="/">RETURN HOME ↗</a>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/faq.html">FAQ</a>
+        <a href="/mining.html">MINING</a>
+        <a href="/relaunch.html">RELAUNCH PREP</a>
+        <a href="/">RETURN HOME</a>
+      </nav>
       <small>ESTR · SOLANA MAINNET · COMMUNITY INITIATIVE</small>
     </footer>
   </main>
+  <script type="module" src="/nav.ts"></script>
 </body>
 </html>

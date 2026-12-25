@@ -10,6 +10,9 @@ Use these checks after a public website release. Do not print secrets.
 - `/organizations.html`
 - `/terminal.html`
 - `/buy.html`
+- `/faq.html`
+- `/mining.html`
+- `/relaunch.html`
 - `/robots.txt`
 - `/sitemap.xml`
 - `/og.png`

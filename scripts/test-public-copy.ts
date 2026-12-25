@@ -24,8 +24,11 @@ async function main(): Promise<void> {
   const organizations = await read("../dashboard/organizations.html");
   const buy = await read("../dashboard/buy.html");
   const terminal = await read("../dashboard/terminal.html");
+  const faq = await read("../dashboard/faq.html");
+  const mining = await read("../dashboard/mining.html");
+  const relaunch = await read("../dashboard/relaunch.html");
   const tsconfig = await read("../tsconfig.json");
-  const pages = [home, about, litepaper, organizations, buy, terminal];
+  const pages = [home, about, litepaper, organizations, buy, terminal, faq, mining, relaunch];
 
   assert(home.includes("You belong here."), "homepage explains participation without requiring ESTR");
   assert(home.includes("DOES NOT"), "homepage states what ESTR does not represent");
@@ -93,6 +96,21 @@ async function main(): Promise<void> {
       terminal.indexOf("Holder information") < terminal.indexOf("READ-ONLY MODE · NO TRANSACTIONS ENABLED"),
     "terminal footer comes after holder and transaction sections",
   );
+  assert(
+    pages.every((page) => page.includes('class="nav-toggle"') && page.includes('id="site-nav"') && page.includes("/nav.ts")),
+    "public pages include the mobile menu button, site nav, and nav script",
+  );
+  assert(home.includes("/faq.html") && home.includes("/mining.html") && home.includes("/relaunch.html"), "homepage links FAQ, mining, and relaunch preparation");
+  assert(!home.includes("/content.ts"), "homepage still does not call unpublished CMS content");
+  assert(faq.includes("No coordinated relaunch has been approved or published"), "FAQ says the relaunch has not been published");
+  assert(faq.includes("mining cannot secure Solana"), "FAQ says mining cannot secure Solana");
+  assert(mining.includes("Mining does not secure Solana") && mining.includes("No live mining dashboard"), "mining page distinguishes research from a live network");
+  assert(!mining.includes("hash rate") && !mining.includes("Hash rate") || mining.includes("does not invent network hash rate"), "mining page does not invent hash-rate figures");
+  assert(relaunch.includes("This page does not announce that a relaunch"), "relaunch page does not claim a published relaunch");
+  assert(relaunch.includes("Estrogen United") && relaunch.includes("FxtNfwjqEspDV57cret5fuSxd2evv1cvSWJ1G3RDHSH4"), "relaunch page uses the on-chain name and mint");
+  assert(!pages.some((page) => page.includes("guaranteed returns") || page.includes("exchange listing is live")), "public pages do not promise returns or live listings");
+  assert(about.includes("FxtNfwjqEspDV57cret5fuSxd2evv1cvSWJ1G3RDHSH4"), "about page publishes the mint address");
+  assert(buy.includes("Estrogen United · ESTR"), "buy page uses the on-chain token name");
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;

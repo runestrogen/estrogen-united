@@ -5,7 +5,7 @@ This checklist covers a website release only. It does not authorize token, walle
 ## Include
 
 - Hardened `api/rpc.ts` and its helpers
-- Public pages: home, about, litepaper, organizations, terminal, buy quote
+- Public pages: home, about, litepaper, organizations, terminal, buy quote, FAQ, mining research, relaunch preparation
 - Quote APIs `api/estr-price.ts` and `api/estr-inventory.ts`
 - Security headers, robots.txt, sitemap.xml, `/og.png`, and `/favicon.svg`
 - Vite `/rpc` plugin so local preview matches the allowlist

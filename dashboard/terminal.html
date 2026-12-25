@@ -29,12 +29,16 @@
         <img class="brand-logo" src="/estradiol.svg" alt="ESTR logo" />
         <span>ESTROGEN <span class="muted">UNITED</span></span>
       </a>
-      <nav aria-label="Terminal">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">MENU</button>
+      <nav id="site-nav" class="site-nav" aria-label="Terminal">
         <a href="/">HOME</a>
         <a href="/about.html">ABOUT</a>
+        <a href="/faq.html">FAQ</a>
+        <a href="/mining.html">MINING</a>
         <a href="/organizations.html">ORGANIZATIONS</a>
         <a href="/litepaper.html">LITEPAPER</a>
         <a href="/buy.html">ESTR QUOTE</a>
+        <a href="/terminal.html" aria-current="page">ESTR TERMINAL</a>
       </nav>
       <div class="network-status">
         <span class="status-dot" id="status-dot"></span>
@@ -265,6 +269,7 @@
       </footer>
     </main>
   </div>
+  <script type="module" src="/nav.ts"></script>
   <script type="module" src="/main.ts"></script>
 </body>
 </html>
