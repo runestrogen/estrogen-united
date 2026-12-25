@@ -136,6 +136,12 @@ async function main(): Promise<void> {
   assert(terminal.includes('footer-nav') && terminal.includes("/relaunch.html"), "terminal footer links to relaunch preparation");
   assert(relaunch.includes("on-chain metadata name is Estrogen United"), "relaunch page states the on-chain metadata name");
   assert(terminal.includes("Explore responsible ways to support existing community organizations."), "terminal does not imply current partnerships");
+  assert(
+    terminal.includes("exploring responsible ways") &&
+      terminal.includes("to support existing organizations") &&
+      !terminal.includes("bringing people together, supporting existing"),
+    "terminal introduction does not claim current organization support",
+  );
   assert(terminal.includes("PROJECT WALLET") && !terminal.includes(">OWNER<"), "terminal wallet panel is labeled as the project wallet");
   assert(
     faq.indexOf("What is Estrogen United?") < faq.indexOf("Do I need ESTR to participate?") &&
