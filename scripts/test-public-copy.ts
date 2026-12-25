@@ -33,6 +33,12 @@ async function main(): Promise<void> {
 
   assert(home.includes("You belong here."), "homepage explains participation without requiring ESTR");
   assert(home.includes("DOES NOT"), "homepage states what ESTR does not represent");
+  assert(
+    home.includes("Exploration of responsible partnerships") &&
+      litepaper.includes("Exploration of responsible partnerships") &&
+      !home.includes("Responsible partnerships, fundraising exploration"),
+    "solidarity pillars describe partnership exploration rather than current partnerships",
+  );
   assert(home.includes("/organizations.html"), "homepage links to the organizations page");
   assert(!home.includes("mint authority remains active"), "homepage does not claim mint authority is active");
   assert(!home.includes("/content.ts"), "homepage does not call unpublished CMS content");
