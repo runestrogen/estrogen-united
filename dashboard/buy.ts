@@ -37,7 +37,7 @@ function updateQuote(): void {
 
   if (availableInventory === null) {
     solQuote.textContent = "Waiting for inventory...";
-    orderStatus.textContent = "Checking available ESTR stock.";
+    orderStatus.textContent = "Checking the public ESTR inventory record.";
     return;
   }
 
@@ -114,12 +114,12 @@ async function loadInventory(): Promise<void> {
 
     if (availableInventory < 1) {
       quantity.value = "0";
-      inventoryStatus.textContent = "Currently out of stock.";
+      inventoryStatus.textContent = "No ESTR is recorded in the public inventory account.";
     } else {
       if (Number(quantity.value) > availableInventory || Number(quantity.value) < 1) {
         quantity.value = String(Math.min(1000, availableInventory));
       }
-      inventoryStatus.textContent = `${availableInventory.toLocaleString()} ESTR available in stock wallet.`;
+      inventoryStatus.textContent = `${availableInventory.toLocaleString()} ESTR recorded in the public inventory account.`;
     }
     updateQuote();
   } catch {

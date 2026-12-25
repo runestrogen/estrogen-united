@@ -36,6 +36,7 @@ async function main(): Promise<void> {
   assert(home.includes("/organizations.html"), "homepage links to the organizations page");
   assert(!home.includes("mint authority remains active"), "homepage does not claim mint authority is active");
   assert(!home.includes("/content.ts"), "homepage does not call unpublished CMS content");
+  assert(pages.every((page) => !page.includes("/content.ts")), "public pages do not call unpublished CMS content");
   assert(home.includes('href="#main"'), "homepage has a skip link");
   assert(terminal.includes('href="/style.css"'), "terminal loads stylesheet before scripts");
   assert(terminal.includes('href="#main"'), "terminal has a skip link");
@@ -103,6 +104,7 @@ async function main(): Promise<void> {
   );
   assert(home.includes("/faq.html") && home.includes("/mining.html") && home.includes("/relaunch.html"), "homepage links FAQ, mining, and relaunch preparation");
   assert(!home.includes("/content.ts"), "homepage still does not call unpublished CMS content");
+  assert(pages.every((page) => !page.includes("/content.ts")), "public pages still do not call unpublished CMS content");
   assert(faq.includes("No coordinated relaunch has been approved or published"), "FAQ says the relaunch has not been published");
   assert(faq.includes("mining cannot secure Solana"), "FAQ says mining cannot secure Solana");
   assert(mining.includes("Mining does not secure Solana") && mining.includes("No live mining dashboard"), "mining page distinguishes research from a live network");
@@ -112,6 +114,8 @@ async function main(): Promise<void> {
   assert(!pages.some((page) => page.includes("guaranteed returns") || page.includes("exchange listing is live")), "public pages do not promise returns or live listings");
   assert(about.includes("FxtNfwjqEspDV57cret5fuSxd2evv1cvSWJ1G3RDHSH4"), "about page publishes the mint address");
   assert(buy.includes("Estrogen United · ESTR"), "buy page uses the on-chain token name");
+  assert(buy.includes("public ESTR inventory record"), "buy page describes a public inventory record instead of checkout stock");
+  assert(buy.includes('aria-describedby="inventory-status"'), "buy quantity is described by the inventory status");
   assert(
     terminal.includes('type="button" data-copy="FxtNfwjqEspDV57cret5fuSxd2evv1cvSWJ1G3RDHSH4"') &&
       terminal.includes('aria-label="Copy mint address"'),
