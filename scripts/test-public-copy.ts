@@ -430,6 +430,14 @@ async function main(): Promise<void> {
     "mobile menu button keeps a readable text size",
   );
   assert(
+    css.includes(".paper-nav-link {\n  color: #c3a1ff;\n  text-decoration: none;\n  font-family: \"DM Mono\", monospace;\n  font-size: 12px;\n  letter-spacing: 1px;"),
+    "litepaper nav link style keeps a readable text size",
+  );
+  assert(
+    !css.includes("font-size: 11px;") && !css.includes("font: 700 10px"),
+    "public stylesheet does not keep leftover 10px or 11px text sizes",
+  );
+  assert(
     about.includes("A later goal is to create opportunities for transgender people") &&
       !about.includes("We want to create opportunities for transgender people"),
     "about page describes participation opportunities as a later goal",
