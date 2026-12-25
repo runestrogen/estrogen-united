@@ -398,6 +398,11 @@ async function main(): Promise<void> {
     "litepaper footer note keeps a readable text size",
   );
   assert(
+    css.includes(".home-hero-mark small {") &&
+      css.includes("color: #a99eb9;\n  font-family: \"DM Mono\", monospace;\n  font-size: 12px;\n  letter-spacing: 3px;"),
+    "hero mark labels keep a readable text size",
+  );
+  assert(
     about.includes("A later goal is to create opportunities for transgender people") &&
       !about.includes("We want to create opportunities for transgender people"),
     "about page describes participation opportunities as a later goal",
