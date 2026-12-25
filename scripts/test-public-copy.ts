@@ -36,8 +36,10 @@ async function main(): Promise<void> {
   assert(home.includes("You belong here."), "homepage explains participation without requiring ESTR");
   assert(home.includes("DOES NOT"), "homepage states what ESTR does not represent");
   assert(
-    home.includes("Exploration of responsible partnerships") &&
-      litepaper.includes("Exploration of responsible partnerships") &&
+    home.includes("A later goal is responsible partnerships") &&
+      litepaper.includes("A later goal is responsible partnerships") &&
+      !home.includes("Exploration of responsible partnerships") &&
+      !litepaper.includes("Exploration of responsible partnerships") &&
       !home.includes("Responsible partnerships, fundraising exploration"),
     "solidarity pillars describe partnership exploration rather than current partnerships",
   );
@@ -211,7 +213,11 @@ async function main(): Promise<void> {
   assert(buy.includes('footer-nav') && buy.includes("/relaunch.html"), "quote footer links to relaunch preparation");
   assert(terminal.includes('footer-nav') && terminal.includes("/relaunch.html"), "terminal footer links to relaunch preparation");
   assert(relaunch.includes("on-chain metadata name is Estrogen United"), "relaunch page states the on-chain metadata name");
-  assert(terminal.includes("Explore responsible ways to support existing community organizations."), "terminal does not imply current partnerships");
+  assert(
+    terminal.includes("A later goal is to explore responsible ways to support existing community organizations.") &&
+      !terminal.includes(">Explore responsible ways to support existing community organizations."),
+    "terminal does not imply current partnerships",
+  );
   assert(
     terminal.includes("exploring responsible ways") &&
       terminal.includes("to support existing organizations") &&
@@ -616,6 +622,12 @@ async function main(): Promise<void> {
       notFound.includes('href="/buy.html"') &&
       notFound.includes("VIEW THE QUOTE"),
     "not-found page says checkout is not enabled and links the quote page",
+  );
+  assert(
+    home.includes("A later goal is responsible partnerships") &&
+      litepaper.includes("A later goal is responsible partnerships") &&
+      terminal.includes("A later goal is to explore responsible ways to support existing community organizations."),
+    "solidarity pillars describe a later goal rather than a current partnership program",
   );
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
