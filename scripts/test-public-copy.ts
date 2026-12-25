@@ -143,6 +143,13 @@ async function main(): Promise<void> {
   assert(relaunch.includes("This page does not announce that a relaunch"), "relaunch page does not claim a published relaunch");
   assert(relaunch.includes("The official website is https://estrogen-united.vercel.app"), "relaunch page publishes the official website address");
   assert(
+    relaunch.includes("A complete token distribution table is not published") &&
+      relaunch.includes("does not invent a holder ranking") &&
+      relaunch.includes("A Raydium pool exists for this mint") &&
+      relaunch.includes("does not publish a live liquidity figure"),
+    "relaunch page describes distribution and liquidity without inventing figures",
+  );
+  assert(
     buy.includes("The official website is https://estrogen-united.vercel.app") &&
       buy.includes("Do not send wallet secrets to anyone claiming to represent this project."),
     "quote page publishes the official website address",
