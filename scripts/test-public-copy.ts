@@ -149,6 +149,7 @@ async function main(): Promise<void> {
       faq.indexOf("Are organization applications open?") < faq.indexOf("Does holding ESTR grant governance rights?"),
     "FAQ questions appear in a readable order",
   );
+  assert(faq.includes("Questions about the project today"), "FAQ has a section heading for the question list");
   assert(
     litepaper.includes("<strong>Disabled</strong>") && litepaper.includes("<strong>Immutable</strong>"),
     "litepaper lists disabled authorities and immutable metadata",

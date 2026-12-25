@@ -976,6 +976,12 @@ footer {
   letter-spacing: 1px;
 }
 
+.faq-list h2 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  letter-spacing: -1px;
+}
+
 .faq-list details {
   border-top: 1px solid rgba(190,160,255,.15);
   padding: 18px 0;
