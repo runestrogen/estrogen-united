@@ -233,6 +233,14 @@ async function main(): Promise<void> {
   );
   assert(buy.includes("<span>Mint</span><strong>FxtNfwjqEspDV57cret5fuSxd2evv1cvSWJ1G3RDHSH4</strong>"), "quote page publishes the mint address");
   assert(mining.includes("test blocks of a unit that is not ESTR"), "mining page says prototype blocks are not live ESTR");
+  assert(
+    pages.every((page) => /<footer[\s\S]*<a href="https:\/\/estrogen-united\.vercel\.app">WEBSITE<\/a>/.test(page)),
+    "public pages keep the official website in the footer",
+  );
+  assert(
+    /<footer[\s\S]*<a href="\/about\.html">ABOUT<\/a>/.test(litepaper),
+    "litepaper footer links to the about page",
+  );
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;
