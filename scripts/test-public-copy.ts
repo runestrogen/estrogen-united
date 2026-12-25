@@ -132,6 +132,7 @@ async function main(): Promise<void> {
   assert(terminal.includes('footer-nav') && terminal.includes("/relaunch.html"), "terminal footer links to relaunch preparation");
   assert(relaunch.includes("on-chain metadata name is Estrogen United"), "relaunch page states the on-chain metadata name");
   assert(terminal.includes("Explore responsible ways to support existing community organizations."), "terminal does not imply current partnerships");
+  assert(terminal.includes("PROJECT WALLET") && !terminal.includes(">OWNER<"), "terminal wallet panel is labeled as the project wallet");
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;
