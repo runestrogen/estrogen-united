@@ -603,6 +603,13 @@ async function main(): Promise<void> {
       faq.includes("Checkout is not enabled."),
     "FAQ page says the quote page is indicative and checkout is not enabled",
   );
+  assert(
+    mining.includes("This website does not place trades.") &&
+      mining.includes('href="/buy.html"') &&
+      mining.includes("Checkout is not enabled.") &&
+      mining.includes('href="/buy.html" class="home-explore-card"'),
+    "mining page says the quote page is indicative and checkout is not enabled",
+  );
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;
