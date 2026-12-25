@@ -314,7 +314,7 @@ footer {
   padding: 6px 9px;
   background: #261b35;
   color: #c9a9f4;
-  font: 10px "DM Mono", monospace;
+  font: 12px "DM Mono", monospace;
   cursor: pointer;
   transition: background 0.2s, border-color 0.2s;
 }
