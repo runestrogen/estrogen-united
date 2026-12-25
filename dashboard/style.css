@@ -1035,6 +1035,14 @@ footer {
   background: radial-gradient(ellipse at 80% 50%, rgba(150,95,220,.1), transparent 60%);
 }
 
+.home-vision p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .home-explore-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));

@@ -565,6 +565,16 @@ async function main(): Promise<void> {
       mining.includes("Read what is live, what is planned, and what is not claimed."),
     "mining explore section links the FAQ page",
   );
+  assert(
+    about.includes("This website does not place trades.") &&
+      about.includes('href="/buy.html"') &&
+      about.includes("Checkout is not enabled."),
+    "about page says the quote page is indicative and checkout is not enabled",
+  );
+  assert(
+    css.includes(".home-vision p a {\n  display: inline-flex;\n  align-items: center;\n  min-height: 44px;"),
+    "about and relaunch body links keep a 44px tap target",
+  );
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;
