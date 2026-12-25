@@ -134,6 +134,12 @@ async function main(): Promise<void> {
   );
 
   assert(home.includes("/faq.html") && home.includes("/mining.html") && home.includes("/relaunch.html"), "homepage links FAQ, mining, and relaunch preparation");
+  assert(
+    /<nav id="site-nav"[^>]*>[\s\S]*<a href="\/"[^>]*>HOME<\/a>/.test(home) &&
+      home.includes('href="#mission"') &&
+      home.includes('href="#participate"'),
+    "homepage navigation includes HOME and keeps the in-page mission links",
+  );
   assert(!home.includes("/content.ts"), "homepage still does not call unpublished CMS content");
   assert(pages.every((page) => !page.includes("/content.ts")), "public pages still do not call unpublished CMS content");
   assert(faq.includes("No coordinated relaunch has been approved or published"), "FAQ says the relaunch has not been published");
