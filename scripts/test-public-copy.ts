@@ -295,6 +295,11 @@ async function main(): Promise<void> {
     "litepaper footer links to the about page",
   );
   assert(css.includes(".faq-list summary") && css.includes("min-height: 44px"), "FAQ questions keep a 44px tap target");
+  assert(
+    css.includes('.faq-list summary::after {\n  content: "+";') &&
+      css.includes('.faq-list details[open] summary::after {\n  content: "–";'),
+    "FAQ open and closed questions keep a visible marker",
+  );
   assert(css.includes(".footer-nav a") && css.includes("min-height: 44px"), "footer links keep a 44px tap target");
   assert(css.includes(".copy-button") && css.includes("min-height: 44px") && css.includes("min-width: 44px"), "terminal copy buttons keep a 44px tap target");
   assert(

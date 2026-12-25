@@ -1117,10 +1117,22 @@ footer {
   min-height: 44px;
   display: flex;
   align-items: center;
+  gap: 16px;
+}
+
+.faq-list summary::after {
+  content: "+";
+  margin-left: auto;
+  color: #d4baff;
+  font: 700 16px "DM Mono", monospace;
 }
 
 .faq-list details[open] summary {
   color: #ffffff;
+}
+
+.faq-list details[open] summary::after {
+  content: "–";
 }
 
 .faq-list details p {
