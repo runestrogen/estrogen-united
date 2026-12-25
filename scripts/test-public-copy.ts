@@ -639,6 +639,11 @@ async function main(): Promise<void> {
       relaunch.includes("Use the public record.</h2>\n        <p>The official website is https://estrogen-united.vercel.app. Do not send wallet secrets to anyone claiming to represent this project.</p>"),
     "homepage and relaunch explore sections publish the official website address",
   );
+  assert(
+    css.includes(".home-pillars > h2,\n.home-explore h2 {") &&
+      css.includes(".home-pillars > p:not(.eyebrow),\n.home-explore > p:not(.eyebrow) {"),
+    "inner-page pillar and explore headings keep the shared section type scale",
+  );
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;

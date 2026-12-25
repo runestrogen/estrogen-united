@@ -959,7 +959,9 @@ footer {
 
 .home-mission h2,
 .home-section-heading h2,
-.home-vision h2 {
+.home-vision h2,
+.home-pillars > h2,
+.home-explore h2 {
   margin: 20px 0;
   font-size: clamp(34px, 5vw, 55px);
   line-height: 1.15;
@@ -967,7 +969,9 @@ footer {
 }
 
 .home-mission > p:not(.eyebrow),
-.home-vision > p:not(.eyebrow) {
+.home-vision > p:not(.eyebrow),
+.home-pillars > p:not(.eyebrow),
+.home-explore > p:not(.eyebrow) {
   max-width: 720px;
   color: #c7bfd3;
   font-size: 16px;
