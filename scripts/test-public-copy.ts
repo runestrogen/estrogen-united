@@ -77,6 +77,17 @@ async function main(): Promise<void> {
   assert(terminal.includes("/organizations.html") && terminal.includes("/buy.html"), "terminal links to the other public pages");
   assert(litepaper.includes("/organizations.html") && litepaper.includes("/about.html"), "litepaper links to the other public pages");
   assert(about.includes("/buy.html") && organizations.includes("/buy.html"), "about and organizations link to the quote page");
+  assert(
+    about.includes("<strong>Estrogen United</strong>") &&
+      litepaper.includes("<strong>Estrogen United</strong>") &&
+      !about.includes("<strong>Estrogen</strong>") &&
+      !litepaper.includes("<strong>Estrogen</strong>") &&
+      !terminal.includes("<strong>Estrogen</strong>"),
+    "public token pages use the on-chain name Estrogen United",
+  );
+  assert(terminal.includes('id="token-name"') && terminal.includes('id="market-quote"'), "terminal shows live name and market quote");
+  assert(terminal.includes("does not publish a holder count") && terminal.includes("View mint on Solana Explorer"), "terminal does not invent a holder list");
+  assert(!buy.includes('max="1"'), "buy quantity is not capped at 1 before inventory loads");
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;

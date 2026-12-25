@@ -64,6 +64,15 @@ async function main(): Promise<void> {
       source.includes('container.textContent = "Could not load transactions."'),
     "terminal shows generic messages when live data fails",
   );
+  assert(
+    source.includes("metadata.name") && source.includes('elements.tokenName.textContent'),
+    "terminal reads the live metadata name",
+  );
+  assert(
+    html.includes("does not publish a holder count") &&
+      !html.includes('id="holder-list"'),
+    "terminal does not invent or scrape a holder list",
+  );
 
   console.log(`Terminal security tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;

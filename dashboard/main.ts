@@ -12,6 +12,10 @@ const elements = {
   solBalance: document.querySelector("#sol-balance")!,
   estrBalance: document.querySelector("#estr-balance")!,
   metadataStatus: document.querySelector("#metadata-status")!,
+  tokenName: document.querySelector("#token-name")!,
+  tokenSymbol: document.querySelector("#token-symbol")!,
+  marketQuote: document.querySelector("#market-quote")!,
+  marketNote: document.querySelector("#market-note")!,
   mintAuthorityStatus: document.querySelector<HTMLElement>("#mint-authority-status")!,
   mintAuthorityConfig: document.querySelector<HTMLElement>("#mint-authority-config")!,
   freezeAuthorityStatus: document.querySelector<HTMLElement>("#freeze-authority-status")!,
@@ -109,7 +113,7 @@ async function refreshDashboard(): Promise<void> {
       ]);
 
     elements.supply.textContent =
-      `${displayNumber(supply.value.uiAmountString, 0)} ESTR`;
+      `${supply.value.uiAmountString} ESTR`;
 
     elements.solBalance.textContent =
       `${displayNumber(balance.value / 1_000_000_000, 6)} SOL`;
@@ -193,8 +197,8 @@ function readMetadata(data: Uint8Array) {
   const mint = encodeBase58(data.slice(33, 65));
   offset = 65;
 
-  readString();
-  readString();
+  const name = readString().replace(/\0/g, "").trim();
+  const symbol = readString().replace(/\0/g, "").trim();
   readString();
 
   requireBytes(3);
@@ -217,7 +221,7 @@ function readMetadata(data: Uint8Array) {
     throw new Error("Invalid metadata mutability flag");
   }
 
-  return { authority, mint, mutable: data[offset] === 1 };
+  return { authority, mint, mutable: data[offset] === 1, name, symbol };
 }
 
 function setSecurityStatus(element: HTMLElement, value: string, positive: boolean) {
@@ -278,6 +282,8 @@ async function refreshSecurity(): Promise<void> {
 
     const metadata = readMetadata(decodeAccount(metadataResult.value));
     if (metadata.mint !== MINT) throw new Error("Metadata mint address mismatch");
+    elements.tokenName.textContent = metadata.name || "Unavailable";
+    elements.tokenSymbol.textContent = metadata.symbol || "Unavailable";
 
     const mintLabel = mintAuthority === WALLET ? "Active · ESTR wallet" :
       mintAuthority ? "Active · Other wallet" : "Disabled";
@@ -304,8 +310,51 @@ async function refreshSecurity(): Promise<void> {
   } catch (error) {
     console.error("ESTR security verification failed:", error);
     setSecurityUnverified();
+    elements.tokenName.textContent = "UNVERIFIED";
+    elements.tokenSymbol.textContent = "UNVERIFIED";
   } finally {
     securityRefreshInFlight = false;
+  }
+}
+
+let marketRefreshInFlight = false;
+
+async function refreshMarket(): Promise<void> {
+  if (marketRefreshInFlight) return;
+  marketRefreshInFlight = true;
+  try {
+    const response = await fetch("/api/estr-price", {
+      cache: "no-store",
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!response.ok) {
+      elements.marketQuote.textContent = "Unavailable";
+      elements.marketNote.textContent =
+        "Market reference is unavailable or liquidity is too low.";
+      return;
+    }
+    const data = await response.json() as {
+      priceUsd?: number;
+      priceNative?: number;
+      liquidityUsd?: number;
+    };
+    if (
+      !Number.isFinite(data.priceUsd) || (data.priceUsd ?? 0) <= 0 ||
+      !Number.isFinite(data.priceNative) || (data.priceNative ?? 0) <= 0 ||
+      !Number.isFinite(data.liquidityUsd)
+    ) {
+      throw new Error("Invalid price data");
+    }
+    elements.marketQuote.textContent =
+      `$${data.priceUsd!.toFixed(8)} · ${data.priceNative!.toFixed(9)} SOL`;
+    elements.marketNote.textContent =
+      `Indicative public quote · Liquidity $${data.liquidityUsd!.toFixed(2)}. Not a guaranteed execution price.`;
+  } catch {
+    elements.marketQuote.textContent = "Unavailable";
+    elements.marketNote.textContent =
+      "Market reference is temporarily unavailable.";
+  } finally {
+    marketRefreshInFlight = false;
   }
 }
 
@@ -456,6 +505,10 @@ window.setInterval(() => {
 
 void refreshDashboard();
 void refreshSecurity();
+void refreshMarket();
+window.setInterval(() => {
+  void refreshMarket();
+}, 60_000);
 
 window.setInterval(() => {
   void refreshDashboard();

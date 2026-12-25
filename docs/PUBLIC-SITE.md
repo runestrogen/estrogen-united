@@ -37,6 +37,10 @@ The RPC proxy has no shared serverless rate limit. Process-local memory is not a
 
 The quote API withholds a price when DEX Screener reports liquidity below 250 USD. That is a safety floor, not a promise that a market exists.
 
+The on-chain metadata name is Estrogen United. The public pages should use that name.
+
+The terminal does not publish a holder count. Public Solana RPC currently rate-limits `getTokenLargestAccounts`, so holder inspection stays on Solana Explorer.
+
 ## What is not live
 
 - Organization applications

@@ -139,9 +139,9 @@
           <span class="metric-note">Associated token account</span>
         </article>
         <article class="metric-card">
-          <span class="metric-label">TOKEN DECIMALS</span>
-          <strong>9</strong>
-          <span class="metric-note">Original SPL Token Program</span>
+          <span class="metric-label">MARKET QUOTE</span>
+          <strong id="market-quote">Checking...</strong>
+          <span class="metric-note" id="market-note">Shown only when public liquidity is sufficient</span>
         </article>
         <article class="metric-card">
           <span class="metric-label">FREEZE AUTHORITY</span>
@@ -156,8 +156,9 @@
             <h2>Token configuration</h2>
             <span class="panel-tag">ON-CHAIN</span>
           </div>
-          <div class="detail-row"><span>Token name</span><strong>Estrogen</strong></div>
-          <div class="detail-row"><span>Symbol</span><strong>ESTR</strong></div>
+          <div class="detail-row"><span>Token name</span><strong id="token-name">Checking...</strong></div>
+          <div class="detail-row"><span>Symbol</span><strong id="token-symbol">ESTR</strong></div>
+          <div class="detail-row"><span>Decimals</span><strong>9</strong></div>
           <div class="detail-row">
             <span>Mint address</span>
             <div class="copy-address">
@@ -221,6 +222,28 @@
         <span>ESTROGEN UNITED · COMMUNITY INITIATIVE</span>
         <span>READ-ONLY MODE · NO TRANSACTIONS ENABLED</span>
       </footer>
+      <section class="section-heading">
+        <div>
+          <p class="eyebrow">ON-CHAIN ACTIVITY</p>
+          <h2>Holder information</h2>
+        </div>
+      </section>
+      <section class="panel history-panel">
+        <div class="panel-heading">
+          <h2>Public holder record</h2>
+          <span class="panel-tag">PUBLIC CHAIN</span>
+        </div>
+        <p class="metric-note">
+          This terminal does not publish a holder count or invent a holder list.
+          Public token accounts can be inspected on Solana Explorer. A first-party
+          largest-account snapshot is not shown here because the public Solana RPC
+          currently rate-limits that lookup.
+        </p>
+        <div class="history-footer">
+          <span>No holder ranking is claimed on this page.</span>
+          <a href="https://explorer.solana.com/address/FxtNfwjqEspDV57cret5fuSxd2evv1cvSWJ1G3RDHSH4" target="_blank" rel="noopener noreferrer">View mint on Solana Explorer ↗</a>
+        </div>
+      </section>
       <section class="section-heading">
         <div>
           <p class="eyebrow">ON-CHAIN ACTIVITY</p>

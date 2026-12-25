@@ -38,3 +38,5 @@ These must be rejected:
 
 - `/api/estr-inventory` should return the stock-wallet balance or a generic 503.
 - `/api/estr-price` should return a quote only when the public pair reports enough liquidity. A 503 with a generic error is expected when liquidity is too low.
+- Terminal, about, and litepaper should show the on-chain token name Estrogen United.
+- The terminal should not invent a holder count.

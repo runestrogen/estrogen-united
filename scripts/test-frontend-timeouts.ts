@@ -36,6 +36,15 @@ async function main(): Promise<void> {
       !terminal.includes('error instanceof Error ? error.message'),
     "terminal does not surface raw RPC error messages",
   );
+  assert(
+    terminal.includes('fetch("/api/estr-price"') &&
+      terminal.includes("AbortSignal.timeout(10000)"),
+    "terminal times out hung market requests",
+  );
+  assert(
+    terminal.includes("Market reference is temporarily unavailable."),
+    "terminal shows a generic message when market data fails",
+  );
 
   console.log(`Frontend timeout tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;
