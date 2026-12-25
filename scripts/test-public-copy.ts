@@ -128,6 +128,8 @@ async function main(): Promise<void> {
   assert(buy.includes('alt="Estrogen United"') && terminal.includes('alt="Estrogen United"'), "quote and terminal logos use the project name");
   assert(buy.includes("/relaunch.html") && terminal.includes("/relaunch.html"), "quote and terminal link to relaunch preparation");
   assert(pages.every((page) => page.includes('href="/relaunch.html"')), "public pages link to relaunch preparation");
+  assert(buy.includes('footer-nav') && buy.includes("/relaunch.html"), "quote footer links to relaunch preparation");
+  assert(terminal.includes('footer-nav') && terminal.includes("/relaunch.html"), "terminal footer links to relaunch preparation");
   assert(relaunch.includes("on-chain metadata name is Estrogen United"), "relaunch page states the on-chain metadata name");
   assert(terminal.includes("Explore responsible ways to support existing community organizations."), "terminal does not imply current partnerships");
 
