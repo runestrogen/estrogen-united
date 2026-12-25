@@ -180,6 +180,11 @@ async function main(): Promise<void> {
     ),
     "community pages keep FAQ and relaunch preparation in the footer or navigation",
   );
+  assert(
+    organizations.includes('<a href="/terminal.html">ESTR TERMINAL</a>') &&
+      notFound.includes('<a href="/terminal.html">ESTR TERMINAL</a>'),
+    "organizations and not-found pages keep the public terminal in the footer",
+  );
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;
