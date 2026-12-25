@@ -531,6 +531,15 @@ async function main(): Promise<void> {
       home.includes("Checkout is not enabled. The indicative quote can stay unavailable."),
     "homepage explore section links the quote page",
   );
+  assert(
+    about.includes('href="/buy.html" class="home-explore-card"') &&
+      organizations.includes('href="/buy.html" class="home-explore-card"'),
+    "about and organizations explore sections link the quote page",
+  );
+  assert(
+    !css.includes(".admin-panel") && !css.includes(".admin-layout"),
+    "public stylesheet does not publish unused admin editor styles",
+  );
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;

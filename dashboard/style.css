@@ -1321,32 +1321,6 @@ footer {
   .buy-panel { padding: 20px; }
 }
 
-.admin-panel { max-width: 760px; margin: 28px auto; padding: 28px; }
-.admin-panel label { display: block; margin: 18px 0 8px; }
-.admin-panel input,
-.admin-panel textarea {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: #100d18;
-  color: #f2edf8;
-  font: 15px Manrope, sans-serif;
-}
-.admin-panel button {
-  margin-top: 16px;
-  padding: 12px 16px;
-  border: 0;
-  border-radius: 9px;
-  background: linear-gradient(120deg, #bd91ff, #7245a9);
-  color: white;
-  font: 700 12px "DM Mono", monospace;
-  letter-spacing: 1px;
-  cursor: pointer;
-}
-.admin-field { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
-.admin-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-
 .brand img {
   width: 34px;
   height: 34px;
