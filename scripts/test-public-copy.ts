@@ -258,6 +258,7 @@ async function main(): Promise<void> {
     "litepaper footer links to the about page",
   );
   assert(css.includes(".faq-list summary") && css.includes("min-height: 44px"), "FAQ questions keep a 44px tap target");
+  assert(css.includes(".footer-nav a") && css.includes("min-height: 44px"), "footer links keep a 44px tap target");
   assert(
     about.includes("A later goal is to create opportunities for transgender people") &&
       !about.includes("We want to create opportunities for transgender people"),

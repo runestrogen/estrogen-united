@@ -971,6 +971,9 @@ footer {
 }
 
 .footer-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: #d4baff;
   font-family: "DM Mono", monospace;
   font-size: 10px;
