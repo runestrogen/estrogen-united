@@ -634,6 +634,11 @@ async function main(): Promise<void> {
       about.includes("The official website is https://estrogen-united.vercel.app. Do not send wallet secrets to anyone claiming to represent this project."),
     "about explore section publishes the official website address",
   );
+  assert(
+    home.includes("See what we're building.</h2>\n        <p>The official website is https://estrogen-united.vercel.app. Do not send wallet secrets to anyone claiming to represent this project.</p>") &&
+      relaunch.includes("Use the public record.</h2>\n        <p>The official website is https://estrogen-united.vercel.app. Do not send wallet secrets to anyone claiming to represent this project.</p>"),
+    "homepage and relaunch explore sections publish the official website address",
+  );
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;
