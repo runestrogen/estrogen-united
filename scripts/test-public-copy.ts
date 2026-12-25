@@ -379,6 +379,11 @@ async function main(): Promise<void> {
     "explore card labels keep a readable text size",
   );
   assert(
+    css.includes(".topbar a {") &&
+      css.includes("color: #c7bfd3;\n  font-family: \"DM Mono\", monospace;\n  font-size: 12px;\n  letter-spacing: 1px;"),
+    "quote and terminal topbar links keep a readable text size",
+  );
+  assert(
     about.includes("A later goal is to create opportunities for transgender people") &&
       !about.includes("We want to create opportunities for transgender people"),
     "about page describes participation opportunities as a later goal",
