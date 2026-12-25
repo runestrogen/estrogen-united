@@ -347,6 +347,11 @@ async function main(): Promise<void> {
     "quote and terminal labels keep a readable text size",
   );
   assert(
+    css.includes(".home-footer p,\n.home-footer > span {") &&
+      css.includes("color: #c4b8d4;\n  font-family: \"DM Mono\", monospace;\n  font-size: 12px;"),
+    "homepage footer text keeps a readable text size",
+  );
+  assert(
     about.includes("A later goal is to create opportunities for transgender people") &&
       !about.includes("We want to create opportunities for transgender people"),
     "about page describes participation opportunities as a later goal",
