@@ -370,6 +370,10 @@ async function main(): Promise<void> {
     "litepaper navigation links keep a readable text size",
   );
   assert(
+    css.includes('.wallet-address code { display: block; margin-top: 9px; color: #d7c5ef; font: 12px "DM Mono", monospace; overflow-wrap: anywhere; }'),
+    "terminal wallet addresses keep a readable text size",
+  );
+  assert(
     about.includes("A later goal is to create opportunities for transgender people") &&
       !about.includes("We want to create opportunities for transgender people"),
     "about page describes participation opportunities as a later goal",

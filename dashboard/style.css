@@ -165,7 +165,7 @@ h1 { font-size: clamp(30px, 5vw, 42px); letter-spacing: -2px; margin: 0; }
 .detail-row strong { color: #eee7f7; text-align: right; overflow-wrap: anywhere; }
 
 .wallet-address { padding: 12px 0; }
-.wallet-address code { display: block; margin-top: 9px; color: #d7c5ef; font: 11px "DM Mono", monospace; overflow-wrap: anywhere; }
+.wallet-address code { display: block; margin-top: 9px; color: #d7c5ef; font: 12px "DM Mono", monospace; overflow-wrap: anywhere; }
 .explorer-link,
 .hero-bottom a,
 .history-footer a,
