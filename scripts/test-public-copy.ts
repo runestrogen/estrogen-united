@@ -610,6 +610,13 @@ async function main(): Promise<void> {
       mining.includes('href="/buy.html" class="home-explore-card"'),
     "mining page says the quote page is indicative and checkout is not enabled",
   );
+  assert(
+    notFound.includes("Checkout is not enabled.") &&
+      notFound.includes("The quote page is indicative only.") &&
+      notFound.includes('href="/buy.html"') &&
+      notFound.includes("VIEW THE QUOTE"),
+    "not-found page says checkout is not enabled and links the quote page",
+  );
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;
