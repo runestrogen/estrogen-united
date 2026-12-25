@@ -111,6 +111,11 @@ async function main(): Promise<void> {
   assert(!pages.some((page) => page.includes("guaranteed returns") || page.includes("exchange listing is live")), "public pages do not promise returns or live listings");
   assert(about.includes("FxtNfwjqEspDV57cret5fuSxd2evv1cvSWJ1G3RDHSH4"), "about page publishes the mint address");
   assert(buy.includes("Estrogen United · ESTR"), "buy page uses the on-chain token name");
+  assert(
+    terminal.includes('type="button" data-copy="FxtNfwjqEspDV57cret5fuSxd2evv1cvSWJ1G3RDHSH4"') &&
+      terminal.includes('aria-label="Copy mint address"'),
+    "terminal copy buttons are typed and labeled",
+  );
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;
