@@ -177,7 +177,8 @@ async function main(): Promise<void> {
       faq.indexOf("Is ESTR mineable?") < faq.indexOf("Can I buy ESTR on this website?") &&
       faq.indexOf("Can I buy ESTR on this website?") < faq.indexOf("What is the token name and ticker?") &&
       faq.indexOf("What is the token name and ticker?") < faq.indexOf("What is the current supply?") &&
-      faq.indexOf("What is the current supply?") < faq.indexOf("Why is the market quote sometimes unavailable?") &&
+      faq.indexOf("What is the current supply?") < faq.indexOf("Are mint and freeze authorities disabled?") &&
+      faq.indexOf("Are mint and freeze authorities disabled?") < faq.indexOf("Why is the market quote sometimes unavailable?") &&
       faq.indexOf("Why is the market quote sometimes unavailable?") < faq.indexOf("Are organization applications open?") &&
       faq.indexOf("Are organization applications open?") < faq.indexOf("Does holding ESTR grant governance rights?") &&
       faq.indexOf("Does holding ESTR grant governance rights?") < faq.indexOf("How do I know this is the official website?"),
@@ -282,6 +283,11 @@ async function main(): Promise<void> {
   assert(
     /<footer[\s\S]*<a href="\/about\.html"[^>]*>ABOUT<\/a>/.test(buy),
     "quote footer links to the about page",
+  );
+  assert(
+    faq.includes("Mint authority and freeze authority are disabled") &&
+      faq.includes("Token metadata is immutable"),
+    "FAQ states that mint and freeze authorities are disabled and metadata is immutable",
   );
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
