@@ -403,6 +403,11 @@ async function main(): Promise<void> {
     "hero mark labels keep a readable text size",
   );
   assert(
+    css.includes(".network-status, .refresh-info {") &&
+      css.includes("color: #d4c9df;\n  font: 12px \"DM Mono\", monospace;\n  letter-spacing: 1px;"),
+    "terminal network status keeps a readable text size",
+  );
+  assert(
     about.includes("A later goal is to create opportunities for transgender people") &&
       !about.includes("We want to create opportunities for transgender people"),
     "about page describes participation opportunities as a later goal",
