@@ -165,8 +165,8 @@ footer {
   margin-top: 34px;
   padding: 18px 0;
   border-top: 1px solid var(--border);
-  color: #71687c;
-  font: 9px "DM Mono", monospace;
+  color: #b3a8c2;
+  font: 10px "DM Mono", monospace;
   letter-spacing: 1px;
 }
 
@@ -604,7 +604,7 @@ footer {
 }
 
 .paper-footer small {
-  font-size: 9px;
+  font-size: 10px;
 }
 
 @media (max-width: 600px) {
@@ -986,6 +986,10 @@ footer {
   font-weight: 700;
   color: #f2edf8;
   padding: 4px 0;
+}
+
+.faq-list details[open] summary {
+  color: #ffffff;
 }
 
 .faq-list details p {

@@ -133,6 +133,32 @@ async function main(): Promise<void> {
   assert(relaunch.includes("on-chain metadata name is Estrogen United"), "relaunch page states the on-chain metadata name");
   assert(terminal.includes("Explore responsible ways to support existing community organizations."), "terminal does not imply current partnerships");
   assert(terminal.includes("PROJECT WALLET") && !terminal.includes(">OWNER<"), "terminal wallet panel is labeled as the project wallet");
+  assert(
+    faq.indexOf("What is Estrogen United?") < faq.indexOf("Do I need ESTR to participate?") &&
+      faq.indexOf("Do I need ESTR to participate?") < faq.indexOf("Has a token relaunch happened?") &&
+      faq.indexOf("Has a token relaunch happened?") < faq.indexOf("Is ESTR mineable?") &&
+      faq.indexOf("Is ESTR mineable?") < faq.indexOf("Can I buy ESTR on this website?") &&
+      faq.indexOf("Can I buy ESTR on this website?") < faq.indexOf("What is the token name and ticker?") &&
+      faq.indexOf("What is the token name and ticker?") < faq.indexOf("What is the current supply?") &&
+      faq.indexOf("What is the current supply?") < faq.indexOf("Why is the market quote sometimes unavailable?") &&
+      faq.indexOf("Why is the market quote sometimes unavailable?") < faq.indexOf("Are organization applications open?") &&
+      faq.indexOf("Are organization applications open?") < faq.indexOf("Does holding ESTR grant governance rights?"),
+    "FAQ questions appear in a readable order",
+  );
+  assert(
+    litepaper.includes("<strong>Disabled</strong>") && litepaper.includes("<strong>Immutable</strong>"),
+    "litepaper lists disabled authorities and immutable metadata",
+  );
+  assert(
+    relaunch.includes("/mining.html") && relaunch.includes("/terminal.html") && relaunch.includes("/buy.html"),
+    "relaunch page links mining, terminal, and quote pages",
+  );
+  assert(
+    [home, about, organizations, faq, mining, relaunch, notFound].every((page) =>
+      page.includes('href="/faq.html"') && page.includes('href="/relaunch.html"')
+    ),
+    "community pages keep FAQ and relaunch preparation in the footer or navigation",
+  );
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;
