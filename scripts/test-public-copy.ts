@@ -540,6 +540,16 @@ async function main(): Promise<void> {
     !css.includes(".admin-panel") && !css.includes(".admin-layout"),
     "public stylesheet does not publish unused admin editor styles",
   );
+  assert(
+    litepaper.includes("This website does not place trades.") &&
+      litepaper.includes('href="/buy.html"') &&
+      litepaper.includes("Checkout is not enabled."),
+    "litepaper says the quote page is indicative and checkout is not enabled",
+  );
+  assert(
+    css.includes(".paper-section a {\n  display: inline-flex;\n  align-items: center;\n  min-height: 44px;"),
+    "litepaper body links keep a 44px tap target",
+  );
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;

@@ -571,6 +571,14 @@ footer {
   line-height: 1.9;
 }
 
+.paper-section a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .paper-section ul {
   padding-left: 22px;
 }
