@@ -319,6 +319,10 @@ async function main(): Promise<void> {
     "quote and terminal note links keep a 44px tap target",
   );
   assert(
+    css.includes("#last-updated { color: var(--muted); width: 100%; text-align: right; font-size: 12px; }"),
+    "terminal last-updated status keeps a readable text size",
+  );
+  assert(
     about.includes("A later goal is to create opportunities for transgender people") &&
       !about.includes("We want to create opportunities for transgender people"),
     "about page describes participation opportunities as a later goal",
