@@ -226,6 +226,14 @@ async function main(): Promise<void> {
     "visibility pillars describe a later goal rather than a current reporting service",
   );
 
+  assert(
+    terminal.includes("A later goal is to create opportunities for people to contribute") &&
+      !terminal.includes(">Create opportunities for people to contribute, participate, and help guide the project.<"),
+    "terminal participation pillar describes a later goal rather than a current program",
+  );
+  assert(buy.includes("<span>Mint</span><strong>FxtNfwjqEspDV57cret5fuSxd2evv1cvSWJ1G3RDHSH4</strong>"), "quote page publishes the mint address");
+  assert(mining.includes("test blocks of a unit that is not ESTR"), "mining page says prototype blocks are not live ESTR");
+
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;
 }
