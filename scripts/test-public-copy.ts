@@ -69,7 +69,7 @@ async function main(): Promise<void> {
   assert(buy.includes("og:title"), "buy page has Open Graph metadata");
   assert(home.includes("og:image") && home.includes("twitter:card"), "homepage has social preview metadata");
   assert(pages.every((page) => page.includes("og:image") && page.includes("/favicon.svg") && page.includes("fonts.googleapis.com")), "public pages have social preview, favicon, and font preconnect");
-  assert(buy.includes('id="order-status">Checkout is not enabled.'), "buy page initial order status says checkout is not enabled");
+  assert(buy.includes('id="order-status"') && buy.includes("Checkout is not enabled."), "buy page initial order status says checkout is not enabled");
   assert(buy.includes("01 / MARKET QUOTE") && !buy.includes("YOUR PURCHASE"), "buy page describes a quote instead of a purchase");
   assert(terminal.includes("PUBLIC TOKEN RECORD") && !terminal.includes("ASSET MANAGEMENT"), "terminal heading area describes a public token record");
   assert(!about.includes("guaranteed transgender") && !litepaper.includes("guaranteed transgender"), "public copy does not guarantee transgender representation");
@@ -115,6 +115,11 @@ async function main(): Promise<void> {
     terminal.includes('type="button" data-copy="FxtNfwjqEspDV57cret5fuSxd2evv1cvSWJ1G3RDHSH4"') &&
       terminal.includes('aria-label="Copy mint address"'),
     "terminal copy buttons are typed and labeled",
+  );
+  assert(
+    buy.includes('id="order-status" role="status"') &&
+      terminal.includes('id="market-quote" role="status"'),
+    "quote and terminal loading states are announced as status text",
   );
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
