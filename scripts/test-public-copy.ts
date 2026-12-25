@@ -110,6 +110,8 @@ async function main(): Promise<void> {
     "public pages include the mobile menu button, site nav, and nav script",
   );
   assert(css.includes("min-height: 44px"), "mobile navigation controls keep a 44px tap target");
+  assert(css.includes("select:focus-visible"), "select controls keep a visible keyboard focus style");
+
   const navScript = await read("../dashboard/nav.ts");
   assert(
     navScript.includes('classList.add("js")') &&
