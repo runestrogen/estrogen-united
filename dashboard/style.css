@@ -217,8 +217,63 @@ footer {
   .hero-bottom { flex-direction: column; }
   .metric-card { padding: 15px; }
   footer { flex-direction: column; }
+  .transaction-row { grid-template-columns: 1fr; }
+  .transaction-amount { text-align: left; }
 }
 
+
+.transaction-list {
+  display: grid;
+  gap: 0;
+}
+
+.history-empty,
+.transaction-list > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.transaction-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 16px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255,255,255,.06);
+}
+
+.transaction-row:first-child {
+  padding-top: 4px;
+  border-top: 0;
+}
+
+.transaction-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.transaction-meta,
+.transaction-amount {
+  color: #c7bfd3;
+  font: 12px "DM Mono", monospace;
+}
+
+.transaction-amount {
+  color: #eee7f7;
+  text-align: right;
+}
+
+.transaction-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  grid-column: 1 / -1;
+  font-size: 12px;
+}
 
 /* Transaction type colors */
 .transaction-type {
@@ -226,7 +281,7 @@ footer {
   align-items: center;
   padding: 5px 10px;
   border-radius: 6px;
-  font-size: 0.68rem;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
@@ -262,13 +317,14 @@ footer {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 14px;
-  color: #94a3b8;
-  font-size: 0.7rem;
-  font-family: monospace;
+  grid-column: 1 / -1;
+  color: #b3a8c2;
+  font-size: 12px;
+  font-family: "DM Mono", monospace;
 }
 
 .transaction-details span {
-  white-space: nowrap;
+  white-space: normal;
 }
 
 

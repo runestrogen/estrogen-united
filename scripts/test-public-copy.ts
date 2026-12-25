@@ -455,6 +455,15 @@ async function main(): Promise<void> {
     "public stylesheet does not keep leftover 10px or 11px text sizes",
   );
   assert(
+    css.includes(".transaction-row {") &&
+      css.includes("grid-template-columns: minmax(0, 1fr) auto;") &&
+      css.includes(".transaction-type {\n  display: inline-flex;\n  align-items: center;\n  padding: 5px 10px;\n  border-radius: 6px;\n  font-size: 12px;") &&
+      css.includes(".transaction-details {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px 14px;\n  grid-column: 1 / -1;\n  color: #b3a8c2;\n  font-size: 12px;") &&
+      !css.includes("font-size: 0.68rem;") &&
+      !css.includes("font-size: 0.7rem;"),
+    "terminal transaction history keeps a readable layout and text size",
+  );
+  assert(
     about.includes("A later goal is to create opportunities for transgender people") &&
       !about.includes("We want to create opportunities for transgender people"),
     "about page describes participation opportunities as a later goal",
