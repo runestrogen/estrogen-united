@@ -581,6 +581,12 @@ async function main(): Promise<void> {
       relaunch.includes("Checkout is not enabled."),
     "relaunch page says the quote page is indicative and checkout is not enabled",
   );
+  assert(
+    terminal.includes("Checkout is not enabled.") &&
+      terminal.includes('href="/buy.html"') &&
+      terminal.includes("This website does not place trades."),
+    "terminal says checkout is not enabled and links the quote page",
+  );
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;
