@@ -575,6 +575,12 @@ async function main(): Promise<void> {
     css.includes(".home-vision p a {\n  display: inline-flex;\n  align-items: center;\n  min-height: 44px;"),
     "about and relaunch body links keep a 44px tap target",
   );
+  assert(
+    relaunch.includes("This website does not place trades.") &&
+      relaunch.includes('href="/buy.html"') &&
+      relaunch.includes("Checkout is not enabled."),
+    "relaunch page says the quote page is indicative and checkout is not enabled",
+  );
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
   if (failed > 0) process.exitCode = 1;
