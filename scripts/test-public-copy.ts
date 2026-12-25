@@ -181,9 +181,18 @@ async function main(): Promise<void> {
     "community pages keep FAQ and relaunch preparation in the footer or navigation",
   );
   assert(
-    organizations.includes('<a href="/terminal.html">ESTR TERMINAL</a>') &&
-      notFound.includes('<a href="/terminal.html">ESTR TERMINAL</a>'),
+    /<footer[\s\S]*<a href="\/terminal\.html"[^>]*>ESTR TERMINAL<\/a>/.test(organizations) &&
+      /<footer[\s\S]*<a href="\/terminal\.html"[^>]*>ESTR TERMINAL<\/a>/.test(notFound),
     "organizations and not-found pages keep the public terminal in the footer",
+  );
+
+  assert(
+    home.includes("A later goal is source-backed information") &&
+      litepaper.includes("A later goal is source-backed information") &&
+      terminal.includes("A later goal is to document developments") &&
+      !home.includes(">Source-backed information about legislation") &&
+      !litepaper.includes(">Source-backed information about legislation"),
+    "visibility pillars describe a later goal rather than a current reporting service",
   );
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
