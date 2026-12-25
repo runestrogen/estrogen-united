@@ -333,6 +333,11 @@ async function main(): Promise<void> {
     "footer links keep a readable text size",
   );
   assert(
+    css.includes(".home-primary,\n.home-secondary {") &&
+      css.includes("font-size: 12px;\n  letter-spacing: 1px;\n}\n\n.home-primary {"),
+    "primary and secondary buttons keep a readable text size",
+  );
+  assert(
     about.includes("A later goal is to create opportunities for transgender people") &&
       !about.includes("We want to create opportunities for transgender people"),
     "about page describes participation opportunities as a later goal",
