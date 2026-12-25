@@ -288,6 +288,7 @@ async function main(): Promise<void> {
       css.includes("min-height: 44px"),
     "terminal explorer and noscript links keep a 44px tap target",
   );
+  assert(css.includes(".history-footer {") && css.includes("justify-content: space-between"), "terminal history footers keep a readable layout");
   assert(
     about.includes("A later goal is to create opportunities for transgender people") &&
       !about.includes("We want to create opportunities for transgender people"),

@@ -171,6 +171,17 @@ noscript a {
 
 .explorer-link { font-size: 12px; margin: 8px 0; }
 
+.history-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
 footer {
   display: flex;
   justify-content: space-between;
