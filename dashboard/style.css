@@ -877,6 +877,14 @@ footer {
   line-height: 1.9;
 }
 
+.home-lead a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .home-actions {
   display: flex;
   flex-wrap: wrap;

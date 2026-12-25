@@ -618,7 +618,7 @@ async function main(): Promise<void> {
   );
   assert(
     notFound.includes("Checkout is not enabled.") &&
-      notFound.includes("The quote page is indicative only.") &&
+      notFound.includes("The <a href=\"/buy.html\">quote page</a> is indicative only.") &&
       notFound.includes('href="/buy.html"') &&
       notFound.includes("VIEW THE QUOTE"),
     "not-found page says checkout is not enabled and links the quote page",
@@ -643,6 +643,12 @@ async function main(): Promise<void> {
     css.includes(".home-pillars > h2,\n.home-explore h2 {") &&
       css.includes(".home-pillars > p:not(.eyebrow),\n.home-explore > p:not(.eyebrow) {"),
     "inner-page pillar and explore headings keep the shared section type scale",
+  );
+  assert(
+    notFound.includes("The address may be mistyped, or the page may have moved.") &&
+      notFound.includes("The official website is https://estrogen-united.vercel.app. Do not send wallet secrets to anyone claiming to represent this project.") &&
+      css.includes(".home-lead a {\n  display: inline-flex;\n  align-items: center;\n  min-height: 44px;"),
+    "not-found page separates recovery, website, and quote notes",
   );
 
   console.log(`Public copy tests passed=${passed} failed=${failed}`);
