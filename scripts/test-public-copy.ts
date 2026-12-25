@@ -277,6 +277,10 @@ async function main(): Promise<void> {
     "secondary links, skip links, and the litepaper back link keep a 44px tap target",
   );
   assert(
+    css.includes(".brand {") && css.includes(".home-brand {") && css.includes("min-height: 44px"),
+    "brand links keep a 44px tap target",
+  );
+  assert(
     about.includes("A later goal is to create opportunities for transgender people") &&
       !about.includes("We want to create opportunities for transgender people"),
     "about page describes participation opportunities as a later goal",
